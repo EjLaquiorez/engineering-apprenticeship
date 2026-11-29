@@ -37,6 +37,7 @@ class BorrowingServiceTest {
         assertThrows(IllegalStateException.class, () -> {
             borrowingService.borrowItem(member, item);
         });
+        assertEquals(ItemStatus.AVAILABLE, item.getStatus());
     }
 
 }
