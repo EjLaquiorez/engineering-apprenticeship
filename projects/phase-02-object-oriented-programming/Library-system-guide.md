@@ -10123,3 +10123,38 @@ Rejecting the borrowing request should leave the item untouched. It should remai
 This tests not only that the service rejects invalid borrowing, but also that it avoids unintended state changes.
 
 Add that line, then we'll run `gradle test` and examine the result.
+
+BUILD SUCCESSFUL
+
+Good! Gradle ran your test task without reporting any failures.
+
+```
+> Task :test
+BUILD SUCCESSFUL in 41s
+3 actionable tasks: 3 executed
+```
+
+### **What we've verified so far**
+
+Your `BorrowingServiceTest` now covers two scenarios:
+
+| Scenario                                | Expected behavior                                 |
+| --------------------------------------- | ------------------------------------------------- |
+| Active member borrows an available item | Transaction is created and item becomes BORROWED. |
+| Inactive member attempts to borrow      | Service throws `IllegalStateException`.           |
+
+One detail: I haven't seen your updated source after adding the assertion below, so please confirm it is included:
+
+```
+assertEquals(ItemStatus.AVAILABLE, item.getStatus());
+```
+
+This checks that a rejected borrowing attempt doesn't accidentally change the item's status.
+
+### **Next step**
+
+After confirming that assertion, we'll test another business rule:
+
+**An item that is already borrowed cannot be borrowed again.**
+
+This will help us verify that your service correctly protects the availability rules of the library.
