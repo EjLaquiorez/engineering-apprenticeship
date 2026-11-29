@@ -10158,3 +10158,35 @@ After confirming that assertion, we'll test another business rule:
 **An item that is already borrowed cannot be borrowed again.**
 
 This will help us verify that your service correctly protects the availability rules of the library.
+
+Excellent! Your updated test is correct. The additional assertion is exactly where it should be.
+
+```
+assertEquals(ItemStatus.AVAILABLE, item.getStatus());
+```
+
+This verifies an important principle in software engineering: **a rejected operation should not produce unintended side effects.**
+
+### **Current testing progress**
+
+**BorrowingServiceTest**
+
+2 tests written
+
+Successful borrowing
+
+Reject inactive member
+
+### **Next test: Reject an already borrowed item**
+
+Let's prepare a scenario:
+
+1. Create two active members.
+2. Create one available library item.
+3. Let the first member borrow the item.
+4. Let the second member attempt to borrow the same item.
+5. Expect an `IllegalStateException`.
+
+**Before writing the test:** Which method in `BorrowingService` should we call to make the item borrowed in the first place?
+
+Think about how we tested successful borrowing earlier.
