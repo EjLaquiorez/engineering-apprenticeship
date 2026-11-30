@@ -72,4 +72,18 @@ class BorrowingServiceTest {
         assertEquals(ItemStatus.AVAILABLE, item.getStatus());
     }
 
+    @Test
+    void returnItem_shouldRejectAlreadyCompletedTransaction() {
+        Member member = new Member(1, "John");
+        LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+        BorrowingService borrowingService = new BorrowingService();
+        BorrowingTransaction transaction = borrowingService.borrowItem(member, item);
+
+        borrowingService.returnItem(transaction);
+
+        assertThrows(IllegalStateException.class, () -> {
+            borrowingService.returnItem(transaction);
+        });
+    }
+
 }
