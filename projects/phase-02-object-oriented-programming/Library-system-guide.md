@@ -10349,3 +10349,39 @@ void returnItem_shouldCompleteTransactionAndMarkItemAsAvailable() {
 Notice that we reuse the transaction returned by `borrowItem()`. We don't manually create a transaction because we want to test the actual borrowing and returning workflow.
 
 Add the method and share your updated test class. We'll review it before running Gradle again.
+
+Excellent! Your fourth test is correctly implemented. The setup, execution, and assertions follow the right sequence.
+
+### **Test 4 review: Successful return**
+
+Let's examine the important part:
+
+```
+BorrowingTransaction transaction = borrowingService.borrowItem(member, item);
+
+borrowingService.returnItem(transaction);
+```
+
+You correctly reuse the transaction created during borrowing. This simulates a complete borrowing-and-returning workflow.
+
+Your three assertions verify:
+
+| Assertion                                              | What it verifies          |
+| ------------------------------------------------------ | ------------------------- |
+| `assertFalse(transaction.isActive())`                  | Transaction is completed. |
+| `assertNotNull(transaction.getReturnDate())`           | Return date was recorded. |
+| `assertEquals(ItemStatus.AVAILABLE, item.getStatus())` | Item is available again.  |
+
+Test structure approved
+
+### **Next step: Run the tests**
+
+Execute:
+
+```
+gradle test
+```
+
+If successful, we'll test another important business rule: **a completed borrowing transaction cannot be returned twice.**
+
+This will help us verify that your `BorrowingService` protects the integrity of transaction records.
