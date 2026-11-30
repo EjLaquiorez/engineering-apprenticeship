@@ -10385,3 +10385,34 @@ gradle test
 If successful, we'll test another important business rule: **a completed borrowing transaction cannot be returned twice.**
 
 This will help us verify that your `BorrowingService` protects the integrity of transaction records.
+
+BUILD SUCCESSFUL
+Great! Your successful-return test passed with no reported failures.
+> Task :test
+BUILD SUCCESSFUL in 37s
+3 actionable tasks: 2 executed, 1 up-to-date
+
+
+The 1 up-to-date message is normal. Gradle reused the result of a task that didn't need to run again.
+BorrowingService testing progress
+Test scenario	Status
+Successful borrowing	Passed
+Reject inactive member	Passed
+Reject already borrowed item	Passed
+Successful return	Passed
+
+Next test: Prevent duplicate returns
+Let's verify this business rule:
+A borrowing transaction that has already been completed cannot be returned again.
+
+The test will follow this sequence:
+1. Create a member and an item.
+2. Borrow the item.
+3. Return the item once.
+4. Attempt to return the same transaction again.
+5. Expect an IllegalStateException.
+One question before we write it:
+
+Which assertion should we use to verify that the second return attempt throws an IllegalStateException?
+
+Recall the assertion we used when testing inactive members.
