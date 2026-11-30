@@ -10508,3 +10508,52 @@ gradle test
 Share the output so we can confirm all five tests pass.
 
 After that, we'll review whether there are any important edge cases missing before considering `BorrowingService` testing complete.
+
+BUILD SUCCESSFUL
+
+Excellent! Your complete Gradle build succeeded, including compilation and test execution.
+
+```
+> Task :test
+BUILD SUCCESSFUL in 1m 2s
+7 actionable tasks: 7 executed
+```
+
+No test failures were reported.
+
+The message about incompatible and stopped Gradle Daemons is informational. Gradle started a new daemon and completed the build successfully.
+
+## **BorrowingService testing progress**
+
+**Five test scenarios implemented**
+
+Build passed
+
+Successful borrowing
+
+Inactive member rejection
+
+Already-borrowed item rejection
+
+Successful return
+
+Duplicate return rejection
+
+## **Before we finish: One important design review**
+
+Your `BorrowingService` currently performs these operations during a return:
+
+```
+transaction.recordReturn(LocalDate.now());
+transaction.getLibraryItem().returnItem();
+```
+
+Consider what happens if `recordReturn()` succeeds but `returnItem()` throws an exception.
+
+The transaction would be completed, but the item could remain marked as borrowed.
+
+This is a useful example of a **consistency problem**: two related objects could end up representing conflicting states.
+
+I don't want to change your implementation prematurely. Let's first examine whether this is a realistic failure under your current design.
+
+**Next step:** We can review this edge case together, then decide whether your `BorrowingService` is ready for completion.
