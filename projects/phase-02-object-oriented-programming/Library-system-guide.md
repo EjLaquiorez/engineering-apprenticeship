@@ -10847,3 +10847,76 @@ activeTransactionNotYetOverdueHasNoFee()
 Use the existing helpers rather than creating another constructor or utility method.
 
 **Your task:** Write the test method and show me your implementation. I'll review your reasoning before we proceed to the null-clock test.
+
+Correct! Your fifth test is implemented perfectly. No changes needed.
+
+### **Test 5 review**
+
+Your setup:
+
+```
+LateFeeCalculator calculator = calculatorAt(LocalDate.of(2026, 1, 15));
+BorrowingTransaction transaction = transactionDueOn(LocalDate.of(2026, 1, 20));
+```
+
+You've established:
+
+- Simulated current date: January 15.
+- Due date: January 20.
+- Transaction: Active.
+- Remaining time: 5 days.
+
+Your assertion:
+
+```
+assertEquals(0.0, calculator.calculateLateFee(transaction), 0.001);
+```
+
+Correctly verifies that no late fee is charged before the due date.
+
+### **Updated testing progress**
+
+**LateFeeCalculatorTest**
+
+5 tests written
+
+Returned on due date
+
+Returned before due date
+
+Returned three days late
+
+Active and overdue
+
+Active but not yet overdue
+
+### **Next test: Reject a null Clock**
+
+Your constructor contains this protection:
+
+```
+this.clock = Objects.requireNonNull(clock, "clock cannot be null");
+```
+
+We should verify that this protection works.
+
+First, add this import to your test class:
+
+```
+import static org.junit.jupiter.api.Assertions.assertThrows;
+```
+
+Then add this test:
+
+```
+@Test
+void constructorRejectsNullClock() {
+    assertThrows(NullPointerException.class, () -> {
+        new LateFeeCalculator(null);
+    });
+}
+```
+
+**Reasoning:** Passing `null` would leave the calculator without a valid source of the current date. The constructor should reject that invalid dependency immediately.
+
+Add the test, and I'll review it before we run the complete test suite.
