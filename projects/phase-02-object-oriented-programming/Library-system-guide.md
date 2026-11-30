@@ -10613,3 +10613,67 @@ Design review approved
 My recommendation: Consider BorrowingService's five tested scenarios complete, with this consistency limitation documented as a known design issue.
 
 Next, we can review the overall project testing coverage and identify what remains before moving toward the application's main workflow.
+
+Let's proceed with the **overall project testing review**.
+
+Our goal is to determine whether the important business rules in your Library Management System are protected by tests—not simply to accumulate test methods.
+
+## **1. Current testing status**
+
+Based on the code and test results we've reviewed:
+
+| Component              | Current testing status                                      |
+| ---------------------- | ----------------------------------------------------------- |
+| `BorrowingService`     | 5 test scenarios implemented; build successful              |
+| `LateFeeCalculator`    | Test class exists; coverage needs review                    |
+| `BorrowingTransaction` | Validation rules need test coverage review                  |
+| `LibraryItem`          | State transitions need test coverage review                 |
+| `Member`               | Activation/deactivation behavior needs test coverage review |
+
+## **2. Testing checklist**
+
+Here are the behaviors we should eventually verify.
+
+**BorrowingService**
+
+- Successful borrowing
+- Reject inactive member
+- Reject already borrowed item
+- Successful return
+- Reject duplicate return
+- Reject borrowing a retired item
+- Verify other relevant state remains unchanged after rejected operations
+
+**BorrowingTransaction**
+
+- Reject duplicate return
+- Reject a null return date
+- Reject a return date before the borrowing date
+- Correctly identify active and completed transactions
+
+**LibraryItem**
+
+- Available item can be borrowed
+- Borrowed item can be returned
+- Available item can be retired
+- Borrowed item cannot be retired
+- Retired item cannot be borrowed
+
+**LateFeeCalculator**
+
+- No late fee when returned on the due date
+- Correct fee for a late return
+- Correct fee for an overdue active transaction
+- No fee when returned before the due date
+
+## **3. Our next task: Review LateFeeCalculatorTest**
+
+Before adding more tests, I want to inspect what you've already written. We should avoid duplicating existing work.
+
+Please paste your complete:
+
+`src/test/java/library/service/LateFeeCalculatorTest.java`
+
+I'll review it with you, explain which scenarios are already covered, and identify the missing tests.
+
+We'll continue one component at a time, just as we've done with `BorrowingService`.
