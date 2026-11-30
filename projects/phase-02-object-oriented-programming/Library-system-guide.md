@@ -10296,3 +10296,56 @@ Before writing the test, one question:
 Which method tells us whether a BorrowingTransaction is still active?
 
 Recall the method we used in your first borrowing test.
+
+Correct! We use `isActive()` to check whether a borrowing transaction is still active.
+
+Before returning the item:
+
+```
+assertTrue(transaction.isActive());
+```
+
+After returning the item:
+
+```
+assertFalse(transaction.isActive());
+```
+
+**Why&#x20;**`assertFalse()`**?**
+
+Your `BorrowingTransaction.isActive()` method returns `false` when `returnDate` is no longer `null`.
+
+This means the transaction has been completed.
+
+### **Test 4: Successful return**
+
+Add this method to `BorrowingServiceTest`:
+
+```
+@Test
+void returnItem_shouldCompleteTransactionAndMarkItemAsAvailable() {
+    Member member = new Member(1, "John");
+    LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+    BorrowingService borrowingService = new BorrowingService();
+
+    BorrowingTransaction transaction = borrowingService.borrowItem(member, item);
+
+    borrowingService.returnItem(transaction);
+
+    assertFalse(transaction.isActive());
+    assertNotNull(transaction.getReturnDate());
+    assertEquals(ItemStatus.AVAILABLE, item.getStatus());
+}
+```
+
+### **What are we verifying?**
+
+| Assertion                                              | Expected result           |
+| ------------------------------------------------------ | ------------------------- |
+| `assertFalse(transaction.isActive())`                  | Transaction is completed. |
+| `assertNotNull(transaction.getReturnDate())`           | Return date was recorded. |
+| `assertEquals(ItemStatus.AVAILABLE, item.getStatus())` | Item is available again.  |
+
+Notice that we reuse the transaction returned by `borrowItem()`. We don't manually create a transaction because we want to test the actual borrowing and returning workflow.
+
+Add the method and share your updated test class. We'll review it before running Gradle again.
