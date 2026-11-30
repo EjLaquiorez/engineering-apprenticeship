@@ -10557,3 +10557,59 @@ This is a useful example of a **consistency problem**: two related objects could
 I don't want to change your implementation prematurely. Let's first examine whether this is a realistic failure under your current design.
 
 **Next step:** We can review this edge case together, then decide whether your `BorrowingService` is ready for completion.
+
+Excellent analysis. Your correction is valid, and you've identified a more precise consistency problem than the one I initially described.
+
+Let's separate the two scenarios.
+1. The original scenario
+I suggested that LibraryItem.returnItem() might throw while the item remains BORROWED.
+
+You're correct that, under its current implementation, this isn't the expected behavior:
+public void returnItem() {
+    if (status != ItemStatus.BORROWED) {
+        throw new IllegalStateException("Item is not currently borrowed.");
+    }
+    status = ItemStatus.AVAILABLE;
+}
+
+
+If the item is BORROWED, the method changes it to AVAILABLE normally.
+2. The reachable consistency problem
+Your example is valid:
+Initial state
+- Transaction: ACTIVE
+- Item: BORROWED
+1. External code calls item.returnItem()
+   
+   Item becomes AVAILABLE. Transaction remains ACTIVE.
+2. Service calls returnItem(transaction)
+   
+   transaction.recordReturn() succeeds. Transaction becomes completed.
+3. Service calls item.returnItem()
+   
+   Throws IllegalStateException because the item is already AVAILABLE.
+
+Result: Inconsistent state
+- Transaction: COMPLETED
+- Item: AVAILABLE
+- Service operation: Failed
+
+3. What engineering concept did you discover?
+Encapsulation and invariant protection.
+
+Your LibraryItem protects its own state transitions, but its public methods allow other parts of the application to change that state independently of the corresponding borrowing transaction.
+
+This is an important distinction:
+- Encapsulation protects an object's internal state.
+- Invariant protection ensures related objects remain consistent with one another.
+Your current design has the first, but does not fully guarantee the second.
+4. Should we change the implementation now?
+Not necessarily.
+
+For this beginner project, we can keep the current implementation and document the limitation. Later, when we study stronger domain modeling and transaction boundaries, we can revisit it.
+
+You also correctly avoided changing code before establishing the actual problem.
+Design review approved
+My recommendation: Consider BorrowingService's five tested scenarios complete, with this consistency limitation documented as a known design issue.
+
+Next, we can review the overall project testing coverage and identify what remains before moving toward the application's main workflow.
