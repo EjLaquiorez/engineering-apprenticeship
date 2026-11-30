@@ -10743,3 +10743,107 @@ Please open:
 Paste its complete contents here.
 
 I want to inspect whether you're already using `Clock.fixed()` and identify which scenarios are covered before asking you to write anything new.
+
+Excellent. Your `LateFeeCalculatorTest` is well structured. More importantly, you're using `Clock.fixed()` to make date-dependent tests deterministic.
+
+Let's review what you've already accomplished.
+
+## **1. Existing test coverage**
+
+4 test scenarios implemented
+
+| Test method                                             | Expected behavior |
+| ------------------------------------------------------- | ----------------- |
+| `completedTransactionReturnedOnDueDateHasNoFee()`       | ₱0                |
+| `completedTransactionReturnedBeforeDueDateHasNoFee()`   | ₱0                |
+| `completedTransactionChargedForThreeOverdueDays()`      | ₱15               |
+| `activeTransactionUsesFixedCurrentDateForOverdueDays()` | ₱25               |
+
+All four scenarios represent important business rules.
+
+## **2. What I particularly like about your implementation**
+
+### **A. Deterministic testing**
+
+```
+private static LateFeeCalculator calculatorAt(LocalDate date) {
+    Instant instant = date.atStartOfDay(ZoneOffset.UTC).toInstant();
+    return new LateFeeCalculator(Clock.fixed(instant, ZoneOffset.UTC));
+}
+```
+
+This allows you to control the date used by `LateFeeCalculator`.
+
+For example:
+
+```
+LateFeeCalculator calculator = calculatorAt(LocalDate.of(2026, 1, 15));
+```
+
+Your test always behaves as though today is January 15, 2026, regardless of the actual date.
+
+That's an important testing technique.
+
+### **B. Reusable test data**
+
+```
+private static BorrowingTransaction transactionDueOn(LocalDate dueDate)
+```
+
+Instead of repeatedly constructing transactions in every test, you created a helper method.
+
+This reduces duplication and makes your tests easier to read.
+
+### **C. Appropriate assertion precision**
+
+```
+assertEquals(3 * DAILY_RATE, actual, 0.001);
+```
+
+The third argument is a floating-point tolerance (delta). That's appropriate when comparing `double` values.
+
+## **3. Missing test scenarios**
+
+Your current tests cover the main calculation rules. I recommend adding these two scenarios:
+
+| Scenario                               | Expected result        | Priority |
+| -------------------------------------- | ---------------------- | -------- |
+| Active transaction not yet overdue     | ₱0                     | High     |
+| Calculator constructed with null Clock | `NullPointerException` | Medium   |
+
+The first is particularly important because it verifies that an active transaction does not accumulate a fee before its due date.
+
+## **4. Let's implement one test at a time**
+
+**Test 5: Active transaction not yet overdue**
+
+We already have this helper:
+
+```
+calculatorAt(LocalDate date)
+```
+
+And this helper:
+
+```
+transactionDueOn(LocalDate dueDate)
+```
+
+We can reuse both.
+
+Your scenario:
+
+- Due date: January 20, 2026
+- Simulated current date: January 15, 2026
+- Transaction: Still active
+- Expected late fee: ₱0
+
+Add a test named:
+
+```
+activeTransactionNotYetOverdueHasNoFee()
+```
+
+Use the existing helpers rather than creating another constructor or utility method.
+
+**Your task:** Write the test method and show me your implementation. I'll review your reasoning before we proceed to the null-clock test.
