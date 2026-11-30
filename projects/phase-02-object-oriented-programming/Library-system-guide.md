@@ -10267,3 +10267,32 @@ gradle test
 Share the output.
 
 After confirming these tests pass, we'll move to the return process: testing whether `returnItem()` correctly records the return date and changes the item's status back to `AVAILABLE`.
+
+BUILD SUCCESSFUL
+Excellent! Your three borrowing tests passed without any reported failures.
+> Task :test
+BUILD SUCCESSFUL in 1m 2s
+3 actionable tasks: 3 executed
+
+
+BorrowingService testing progress
+Test scenario	Result
+Successful borrowing	Passed
+Inactive member rejected	Passed
+Already borrowed item rejected	Passed
+
+You've now tested both successful operations and invalid borrowing attempts.
+Next: Test the return process
+Let's move to returnItem().
+
+Our first test will verify this expected behavior:
+1. A member borrows an available item.
+2. The member returns the item.
+3. The transaction receives a return date.
+4. The transaction becomes inactive.
+5. The item's status changes back to AVAILABLE.
+Before writing the test, one question:
+
+Which method tells us whether a BorrowingTransaction is still active?
+
+Recall the method we used in your first borrowing test.
