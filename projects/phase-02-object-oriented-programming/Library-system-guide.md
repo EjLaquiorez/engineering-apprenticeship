@@ -10452,3 +10452,59 @@ Notice that we're using the **same transaction object** for both return attempts
 This is important because we're testing whether the service prevents an already-completed transaction from being processed again.
 
 Add the test and share your updated code. I'll review it before we run Gradle.
+
+Excellent! Your fifth test is correctly implemented. I reviewed the complete class, and the test follows the intended sequence.
+
+### **Test 5 review**
+
+Your setup:
+
+```
+BorrowingTransaction transaction = borrowingService.borrowItem(member, item);
+
+borrowingService.returnItem(transaction);
+```
+
+This creates a transaction and completes it with the first return.
+
+Then:
+
+```
+assertThrows(IllegalStateException.class, () -> {
+    borrowingService.returnItem(transaction);
+});
+```
+
+This verifies that attempting to return the same completed transaction again is rejected.
+
+**Why this test matters:** It protects the integrity of your borrowing records. A transaction must not be completed twice.
+
+### **BorrowingService testing progress**
+
+**Tests written**
+
+# **5**
+
+Successful borrowing
+
+Reject inactive member
+
+Reject already borrowed item
+
+Successful return
+
+Reject duplicate return
+
+Test structure reviewed. Latest test execution is still pending.
+
+### **Next step**
+
+Run:
+
+```
+gradle test
+```
+
+Share the output so we can confirm all five tests pass.
+
+After that, we'll review whether there are any important edge cases missing before considering `BorrowingService` testing complete.
