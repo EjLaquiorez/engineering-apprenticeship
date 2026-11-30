@@ -10677,3 +10677,69 @@ Please paste your complete:
 I'll review it with you, explain which scenarios are already covered, and identify the missing tests.
 
 We'll continue one component at a time, just as we've done with `BorrowingService`.
+
+Thanks. You've shared your `LateFeeCalculator.java`, not `LateFeeCalculatorTest.java`.
+
+However, I noticed an important improvement in your implementation: **you introduced&#x20;**`Clock`**&#x20;dependency injection.** That's a good engineering decision.
+
+## **1. Review of your LateFeeCalculator**
+
+Your current implementation has:
+
+```
+private final Clock clock;
+```
+
+And two constructors:
+
+```
+public LateFeeCalculator() {
+    this(Clock.systemDefaultZone());
+}
+
+public LateFeeCalculator(Clock clock) {
+    this.clock = Objects.requireNonNull(clock, "clock cannot be null");
+}
+```
+
+This is useful because your calculator no longer depends exclusively on the actual system date.
+
+For example, a test can provide a fixed date:
+
+```
+Clock.fixed(
+    Instant.parse("2026-11-18T00:00:00Z"),
+    ZoneOffset.UTC
+);
+```
+
+That makes date-dependent tests predictable.
+
+**Why this matters:** Without an injected clock, tests involving `LocalDate.now()` can produce different results depending on when they're executed.
+
+Your current calculation logic also correctly distinguishes between:
+
+- Active transactions: use the injected clock's current date.
+- Completed transactions: use the recorded return date.
+
+## **2. One thing to remember**
+
+Your constructor protects against a null clock:
+
+```
+Objects.requireNonNull(clock, "clock cannot be null");
+```
+
+That's good defensive programming.
+
+We should eventually test that passing `null` throws `NullPointerException`.
+
+## **3. Next: Show me the actual test class**
+
+Please open:
+
+`src/test/java/library/service/LateFeeCalculatorTest.java`
+
+Paste its complete contents here.
+
+I want to inspect whether you're already using `Clock.fixed()` and identify which scenarios are covered before asking you to write anything new.
