@@ -10231,3 +10231,39 @@ void borrowItem_shouldRejectAlreadyBorrowedItem() {
 **Important design principle:** A failed second borrowing attempt must not make an already-borrowed item available or otherwise alter its state.
 
 Add the test, then share your updated code for review.
+
+Excellent! Your third test is correctly implemented. The setup, action, and assertions are all in the right order.
+
+### **Test 3 review**
+
+Your test verifies three important behaviors:
+
+1. The first member successfully borrows the item.
+2. The second member receives an `IllegalStateException` when attempting to borrow the same item.
+3. The item's status remains `BORROWED` after the rejected attempt.
+
+This is a good example of testing both **exception handling and state preservation**.
+
+### **Current progress**
+
+**BorrowingServiceTest**
+
+Successful borrowing
+
+Reject inactive member
+
+Reject already borrowed item
+
+3 test methods written · Build/test execution still needs confirmation for the latest version.
+
+### **Next step: Run your tests**
+
+From your project root, execute:
+
+```
+gradle test
+```
+
+Share the output.
+
+After confirming these tests pass, we'll move to the return process: testing whether `returnItem()` correctly records the return date and changes the item's status back to `AVAILABLE`.
