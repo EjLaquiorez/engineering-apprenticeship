@@ -10190,3 +10190,44 @@ Let's prepare a scenario:
 **Before writing the test:** Which method in `BorrowingService` should we call to make the item borrowed in the first place?
 
 Think about how we tested successful borrowing earlier.
+
+Exactly right! We use `borrowItem()` to create the initial borrowing transaction and change the item's status to `BORROWED`.
+
+Your reasoning is correct: we need to establish the initial state before testing whether the second borrowing attempt is rejected.
+
+### **Test 3: Reject an already borrowed item**
+
+Add this test method below your second test:
+
+```
+@Test
+void borrowItem_shouldRejectAlreadyBorrowedItem() {
+    Member firstMember = new Member(1, "John");
+    Member secondMember = new Member(2, "Jane");
+
+    LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+    BorrowingService borrowingService = new BorrowingService();
+
+    borrowingService.borrowItem(firstMember, item);
+
+    assertThrows(IllegalStateException.class, () -> {
+        borrowingService.borrowItem(secondMember, item);
+    });
+
+    assertEquals(ItemStatus.BORROWED, item.getStatus());
+}
+```
+
+### **Understand the test's structure**
+
+| Step                   | Purpose                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| Create two members     | Simulate two different borrowers.                           |
+| Create one item        | Both members will attempt to borrow the same physical item. |
+| First `borrowItem()`   | Establishes the item's `BORROWED` state.                    |
+| `assertThrows()`       | Verifies the second attempt is rejected.                    |
+| Final `assertEquals()` | Confirms the item remains `BORROWED`.                       |
+
+**Important design principle:** A failed second borrowing attempt must not make an already-borrowed item available or otherwise alter its state.
+
+Add the test, then share your updated code for review.
