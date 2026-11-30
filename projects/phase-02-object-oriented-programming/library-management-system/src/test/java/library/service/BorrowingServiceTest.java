@@ -57,4 +57,19 @@ class BorrowingServiceTest {
         assertEquals(ItemStatus.BORROWED, item.getStatus());
     }
 
+    @Test
+    void returnItem_shouldCompleteTransactionAndMarkItemAsAvailable() {
+        Member member = new Member(1, "John");
+        LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+        BorrowingService borrowingService = new BorrowingService();
+
+        BorrowingTransaction transaction = borrowingService.borrowItem(member, item);
+
+        borrowingService.returnItem(transaction);
+
+        assertFalse(transaction.isActive());
+        assertNotNull(transaction.getReturnDate());
+        assertEquals(ItemStatus.AVAILABLE, item.getStatus());
+    }
+
 }
