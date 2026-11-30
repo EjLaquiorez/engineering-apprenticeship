@@ -10416,3 +10416,39 @@ One question before we write it:
 Which assertion should we use to verify that the second return attempt throws an IllegalStateException?
 
 Recall the assertion we used when testing inactive members.
+Exactly right! We'll use `assertThrows()` again because the second return attempt should produce an `IllegalStateException`.
+
+### **Test 5: Reject duplicate returns**
+
+Add this method below your successful-return test:
+
+```
+@Test
+void returnItem_shouldRejectAlreadyCompletedTransaction() {
+    Member member = new Member(1, "John");
+    LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+    BorrowingService borrowingService = new BorrowingService();
+
+    BorrowingTransaction transaction = borrowingService.borrowItem(member, item);
+
+    borrowingService.returnItem(transaction);
+
+    assertThrows(IllegalStateException.class, () -> {
+        borrowingService.returnItem(transaction);
+    });
+}
+```
+
+### **Understand the sequence**
+
+| Operation             | Expected behavior               |
+| --------------------- | ------------------------------- |
+| First `borrowItem()`  | Item becomes BORROWED.          |
+| First `returnItem()`  | Transaction becomes completed.  |
+| Second `returnItem()` | Throws `IllegalStateException`. |
+
+Notice that we're using the **same transaction object** for both return attempts.
+
+This is important because we're testing whether the service prevents an already-completed transaction from being processed again.
+
+Add the test and share your updated code. I'll review it before we run Gradle.
