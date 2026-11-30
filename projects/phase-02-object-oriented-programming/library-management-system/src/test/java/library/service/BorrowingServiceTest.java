@@ -28,7 +28,7 @@ class BorrowingServiceTest {
 
     @Test
     void borrowItem_shouldRejectInactiveMember() {
-        Member member = new Member(1, "John");
+        Member member = new Member(1, "John");  
         member.deactivate();
 
         LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
@@ -38,6 +38,23 @@ class BorrowingServiceTest {
             borrowingService.borrowItem(member, item);
         });
         assertEquals(ItemStatus.AVAILABLE, item.getStatus());
+    }
+
+    @Test
+    void borrowItem_shouldRejectAlreadyBorrowedItem() {
+        Member firstMember = new Member(1, "John");
+        Member secondMember = new Member(2, "Jane");
+
+        LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+        BorrowingService borrowingService = new BorrowingService();
+
+        borrowingService.borrowItem(firstMember, item);
+
+        assertThrows(IllegalStateException.class, () -> {
+            borrowingService.borrowItem(secondMember, item);
+        });
+
+        assertEquals(ItemStatus.BORROWED, item.getStatus());
     }
 
 }
