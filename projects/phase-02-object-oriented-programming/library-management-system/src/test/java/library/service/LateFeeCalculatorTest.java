@@ -1,6 +1,7 @@
 package library.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -56,6 +57,13 @@ class LateFeeCalculatorTest {
 		BorrowingTransaction transaction = transactionDueOn(LocalDate.of(2026, 1, 20));
 
 		assertEquals(0.0, calculator.calculateLateFee(transaction), 0.001);
+	}
+
+	@Test
+	void constructorRejectsNullClock() {
+		assertThrows(NullPointerException.class, () -> {
+			new LateFeeCalculator(null);
+		});
 	}
 
 	private static BorrowingTransaction transactionDueOn(LocalDate dueDate) {
