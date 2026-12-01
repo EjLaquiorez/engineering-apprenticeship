@@ -10968,3 +10968,29 @@ gradle test
 ```
 
 Send me the output. Once we confirm all six tests pass, we'll consider `LateFeeCalculator` testing complete and move to reviewing the next class's test coverage.
+
+Let's proceed with the next step in our testing review.
+
+First, **run the six&#x20;**`LateFeeCalculatorTest`**&#x20;tests** to confirm the latest addition works:
+
+```
+gradle test
+```
+
+Expected result:
+
+```
+BUILD SUCCESSFUL
+```
+
+If successful, we'll mark `LateFeeCalculator` testing complete.
+
+### **Next class:&#x20;**`BorrowingTransaction`
+
+Before writing more tests, let's inspect what you already have.
+
+Please display your current:
+
+`src/test/java/library/model/`
+
+If that folder doesn't exist, tell me. We'll check your existing test structure first, then decide which tests are still needed.
