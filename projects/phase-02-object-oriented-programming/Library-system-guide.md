@@ -10920,3 +10920,51 @@ void constructorRejectsNullClock() {
 **Reasoning:** Passing `null` would leave the calculator without a valid source of the current date. The constructor should reject that invalid dependency immediately.
 
 Add the test, and I'll review it before we run the complete test suite.
+
+Your updated `LateFeeCalculatorTest` looks correct. **The sixth test is implemented properly.**
+
+### **Review:&#x20;**`constructorRejectsNullClock()`
+
+```
+@Test
+void constructorRejectsNullClock() {
+    assertThrows(NullPointerException.class, () -> {
+        new LateFeeCalculator(null);
+    });
+}
+```
+
+This test verifies the constructor's null protection:
+
+```
+this.clock = Objects.requireNonNull(clock, "clock cannot be null");
+```
+
+When `null` is passed, `Objects.requireNonNull()` throws a `NullPointerException`, exactly what your test expects.
+
+### **Test coverage so far**
+
+You now have six tests covering:
+
+| Scenario                        | Expected result               |
+| ------------------------------- | ----------------------------- |
+| Returned on due date            | ₱0                            |
+| Returned before due date        | ₱0                            |
+| Returned 3 days late            | ₱15                           |
+| Active, 5 days overdue          | ₱25                           |
+| Active, not yet overdue         | ₱0                            |
+| Constructor receives null Clock | Throws `NullPointerException` |
+
+The test names are descriptive, your helper methods reduce duplication, and using `Clock.fixed()` makes date-dependent tests predictable.
+
+Code review passed
+
+### **Next step**
+
+Run this from your `library-management-system` project root:
+
+```
+gradle test
+```
+
+Send me the output. Once we confirm all six tests pass, we'll consider `LateFeeCalculator` testing complete and move to reviewing the next class's test coverage.
