@@ -11138,3 +11138,40 @@ Then add a test that verifies `transaction.getReturnDate()` returns `null` immed
 Use the same setup as your first test.
 
 Try writing this one yourself and show me your updated class.
+
+Excellent. Your first test is **correct and well-structured**.
+
+### **Review**
+
+- Creates a valid `Member` and `LibraryItem`.
+- Supplies valid borrowing and due dates.
+- Creates a `BorrowingTransaction`.
+- Verifies that the transaction starts active.
+
+One important detail: you didn't need to manually set `returnDate` to `null`. Java initializes it automatically because it's an instance field of reference type.
+
+### **Test 1**
+
+
+
+Reviewed
+
+`newTransaction_shouldBeActive()`
+
+
+
+### **Test 2: Verify the initial return date**
+
+Now let's verify another part of the initial state.
+
+Add this import:
+
+```
+import static org.junit.jupiter.api.Assertions.assertNull;
+```
+
+Then add a test that verifies `transaction.getReturnDate()` returns `null` immediately after construction.
+
+Use the same setup as your first test.
+
+Try writing this one yourself and show me your updated class.
