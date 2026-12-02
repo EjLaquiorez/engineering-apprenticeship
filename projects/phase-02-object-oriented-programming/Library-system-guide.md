@@ -11065,3 +11065,39 @@ src/test/java/library/model/BorrowingTransactionTest.java
 Start with the package declaration and necessary imports.
 
 Then show me your initial file. We'll build the tests one at a time, beginning with checking whether a newly created transaction is active.
+
+Good start. Your package declaration and imports are correct.
+
+Let's write our **first test: a newly created transaction should be active.**
+
+Add this method inside `BorrowingTransactionTest`:
+
+```
+@Test
+void newTransaction_shouldBeActive() {
+    Member member = new Member(1, "John");
+    LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+
+    LocalDate borrowDate = LocalDate.of(2026, 1, 1);
+    LocalDate dueDate = LocalDate.of(2026, 1, 15);
+
+    BorrowingTransaction transaction = new BorrowingTransaction(
+            "T001", member, item, borrowDate, dueDate);
+
+    assertTrue(transaction.isActive());
+}
+```
+
+**Why are we testing this?**
+
+When a transaction is first created, its `returnDate` has not yet been assigned. Java initializes an unassigned object reference field to `null`.
+
+Your `isActive()` method uses that fact:
+
+```
+return returnDate == null;
+```
+
+So this test verifies the initial state of the transaction.
+
+Add the test and show me your updated class. We'll review it before moving to the next test.
