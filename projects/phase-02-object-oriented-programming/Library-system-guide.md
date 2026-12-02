@@ -11215,3 +11215,56 @@ recordReturn_shouldCompleteTransaction()
 Use January 20, 2026, as the return date. Add the necessary assertion imports yourself.
 
 Show me your implementation when ready, and we'll review it together.
+
+Excellent! Your third test is correct. You're now testing an actual **state transition**, not just the initial state.
+
+### **Review:&#x20;**`recordReturn_shouldCompleteTransaction()`
+
+Your test follows the right sequence:
+
+1. Create a new transaction.
+2. Define a valid return date (January 20, 2026).
+3. Call `transaction.recordReturn(returnDate)`.
+4. Verify the stored return date.
+5. Verify that the transaction is no longer active.
+
+These two assertions are especially important:
+
+```
+assertEquals(returnDate, transaction.getReturnDate());
+assertFalse(transaction.isActive());
+```
+
+They verify both the stored data and the resulting state.
+
+### **Testing progress**
+
+3 tests reviewed
+
+1. `newTransaction_shouldBeActive()`
+2. `newTransaction_shouldHaveNullReturnDate()`
+3. `recordReturn_shouldCompleteTransaction()`
+
+### **Test 4: Reject a null return date**
+
+Your `recordReturn()` method explicitly prevents null dates:
+
+```
+if (returnDate == null) {
+    throw new IllegalArgumentException("Return date cannot be null.");
+}
+```
+
+Now we need to verify that behavior.
+
+Write a test named:
+
+```
+recordReturn_shouldRejectNullDate()
+```
+
+Use JUnit's `assertThrows()` to verify that passing `null` causes an `IllegalArgumentException`.
+
+Remember to add the necessary static import.
+
+Show me your implementation when ready.
