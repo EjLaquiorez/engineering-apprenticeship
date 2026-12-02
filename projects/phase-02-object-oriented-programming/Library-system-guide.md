@@ -11017,3 +11017,51 @@ src/test/java/library/model/
 
 
 If it exists, show me its contents. If it doesn't, just tell me. We'll decide the next step based on your actual project structure.
+
+Good. Let's review your `BorrowingTransaction` class before writing its tests.
+
+### **1. Design review**
+
+Your implementation has the responsibilities we previously agreed on:
+
+- Stores transaction details (`transactionId`, `member`, `libraryItem`, `borrowDate`, `dueDate`).
+- Records the return date when an item is returned.
+- Determines whether a transaction is active through `isActive()`.
+- Prevents invalid return operations.
+
+Your `recordReturn()` method also protects three important conditions:
+
+| Condition                         | Expected behavior                 |
+| --------------------------------- | --------------------------------- |
+| Return date is `null`             | Throws `IllegalArgumentException` |
+| Transaction was already returned  | Throws `IllegalStateException`    |
+| Return date is before borrow date | Throws `IllegalArgumentException` |
+
+**One design observation:** Your constructor currently accepts dates without validating them. For example, it could accept a due date earlier than the borrowing date. We'll discuss whether that validation belongs in the constructor when we review its tests.
+
+### **2. Proposed test coverage**
+
+For `BorrowingTransaction`, I recommend these six tests:
+
+| Test                              | Expected result                   |
+| --------------------------------- | --------------------------------- |
+| Newly created transaction         | Is active                         |
+| Newly created transaction         | Has null return date              |
+| Valid return date recorded        | Transaction becomes completed     |
+| Null return date                  | Throws `IllegalArgumentException` |
+| Return date before borrowing date | Throws `IllegalArgumentException` |
+| Return recorded twice             | Throws `IllegalStateException`    |
+
+These tests focus on the behavior your class currently implements.
+
+### **3. Your next task**
+
+Before writing the tests, create this file if it doesn't already exist:
+
+```
+src/test/java/library/model/BorrowingTransactionTest.java
+```
+
+Start with the package declaration and necessary imports.
+
+Then show me your initial file. We'll build the tests one at a time, beginning with checking whether a newly created transaction is active.
