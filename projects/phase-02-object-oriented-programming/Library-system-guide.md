@@ -11175,3 +11175,43 @@ Then add a test that verifies `transaction.getReturnDate()` returns `null` immed
 Use the same setup as your first test.
 
 Try writing this one yourself and show me your updated class.
+
+Correct! Your second test is also implemented properly.
+
+### **Review:&#x20;**`newTransaction_shouldHaveNullReturnDate()`
+
+```
+assertNull(transaction.getReturnDate());
+```
+
+This verifies that a newly created transaction has no recorded return date.
+
+### **One design observation**
+
+Your first two tests use identical setup code. That's perfectly acceptable for now. Later, we can introduce a helper method to reduce duplication, but I want you to understand the individual tests first.
+
+### **Testing progress**
+
+2 tests reviewed
+
+1. `newTransaction_shouldBeActive()`
+2. `newTransaction_shouldHaveNullReturnDate()`
+
+### **Test 3: Record a valid return**
+
+Now test the transition from active to completed.
+
+Your `recordReturn()` method accepts a `LocalDate`. After successfully recording a valid return date:
+
+- `getReturnDate()` should return the date you supplied.
+- `isActive()` should return `false`.
+
+Write a test named:
+
+```
+recordReturn_shouldCompleteTransaction()
+```
+
+Use January 20, 2026, as the return date. Add the necessary assertion imports yourself.
+
+Show me your implementation when ready, and we'll review it together.
