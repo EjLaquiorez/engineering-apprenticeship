@@ -11268,3 +11268,57 @@ Use JUnit's `assertThrows()` to verify that passing `null` causes an `IllegalArg
 Remember to add the necessary static import.
 
 Show me your implementation when ready.
+
+Correct! Your fourth test is implemented properly.
+
+### **Review:&#x20;**`recordReturn_shouldRejectNullDate()`
+
+```
+assertThrows(IllegalArgumentException.class,
+        () -> transaction.recordReturn(null));
+```
+
+This verifies that:
+
+- The transaction rejects a null return date.
+- The expected exception is `IllegalArgumentException`.
+- The test passes only when that exception is thrown.
+
+Your use of the lambda expression is also correct. It allows JUnit to execute the method and capture its exception.
+
+### **Testing progress**
+
+4 tests reviewed
+
+1. `newTransaction_shouldBeActive()`
+2. `newTransaction_shouldHaveNullReturnDate()`
+3. `recordReturn_shouldCompleteTransaction()`
+4. `recordReturn_shouldRejectNullDate()`
+
+### **Test 5: Reject a return date before borrowing**
+
+Your implementation also contains this validation:
+
+```
+if (returnDate.isBefore(borrowDate)) {
+    throw new IllegalArgumentException(
+        "Return date cannot be before the borrowing date.");
+}
+```
+
+Let's verify it.
+
+Create a test named:
+
+```
+recordReturn_shouldRejectDateBeforeBorrowDate()
+```
+
+Use these dates:
+
+- Borrow date: January 10, 2026
+- Return date: January 9, 2026
+
+Use `assertThrows()` to verify that an `IllegalArgumentException` is thrown.
+
+Try implementing this test yourself. Show me your updated class, and we'll review it before moving on.
