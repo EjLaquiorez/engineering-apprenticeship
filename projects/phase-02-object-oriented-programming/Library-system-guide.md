@@ -11322,3 +11322,65 @@ Use these dates:
 Use `assertThrows()` to verify that an `IllegalArgumentException` is thrown.
 
 Try implementing this test yourself. Show me your updated class, and we'll review it before moving on.
+
+Correct! Your fifth test is implemented properly.
+
+### **Review:&#x20;**`recordReturn_shouldRejectDateBeforeBorrowDate()`
+
+You selected the right dates:
+
+- Borrow date: January 10, 2026
+- Return date: January 9, 2026
+
+Since the return date is earlier than the borrowing date, this condition should reject it:
+
+```
+if (returnDate.isBefore(borrowDate)) {
+    throw new IllegalArgumentException(
+        "Return date cannot be before the borrowing date.");
+}
+```
+
+Your `assertThrows()` correctly verifies that behavior.
+
+### **Testing progress**
+
+5 tests reviewed
+
+1. `newTransaction_shouldBeActive()`
+2. `newTransaction_shouldHaveNullReturnDate()`
+3. `recordReturn_shouldCompleteTransaction()`
+4. `recordReturn_shouldRejectNullDate()`
+5. `recordReturn_shouldRejectDateBeforeBorrowDate()`
+
+### **Test 6: Prevent returning an item twice**
+
+One final behavior remains.
+
+Your `recordReturn()` method checks:
+
+```
+if (this.returnDate != null) {
+    throw new IllegalStateException(
+        "This transaction has already been completed.");
+}
+```
+
+We need to verify that a transaction cannot be completed twice.
+
+Create a test named:
+
+```
+recordReturn_shouldRejectSecondReturn()
+```
+
+Your test should:
+
+1. Create a transaction.
+2. Record a valid return date.
+3. Attempt to record another return date.
+4. Verify that an `IllegalStateException` is thrown.
+
+Use January 20 and January 21, 2026, for the two return dates.
+
+Try implementing it yourself. After reviewing that test, we'll run the complete test suite.
