@@ -11446,3 +11446,83 @@ src/main/java/library/model/LibraryItem.java
 
 
 We'll identify its expected behaviors first, then write the tests one at a time, just as we did with BorrowingTransaction.
+
+Good. Let's review the behavior of `LibraryItem` before creating its tests.
+
+Your class has three important state transitions:
+
+**LibraryItem state transitions**
+
+AVAILABLE
+
+Initial state
+
+**borrow()** → BORROWED
+
+**retire()** → RETIRED
+
+**BORROWED**
+
+- `returnItem()` → AVAILABLE
+- `retire()` → Throws `IllegalStateException`
+- `borrow()` → Throws `IllegalStateException`
+
+**RETIRED**
+
+- `retire()` → Throws `IllegalStateException`
+- `borrow()` → Throws `IllegalStateException`
+- `returnItem()` → Throws `IllegalStateException`
+
+## **1. Proposed test coverage**
+
+I recommend these eight tests:
+
+| # | Test                                     | Expected behavior           |
+| - | ---------------------------------------- | --------------------------- |
+| 1 | `newItem_shouldBeAvailable`              | Initial status is AVAILABLE |
+| 2 | `borrow_shouldMarkItemAsBorrowed`        | Status becomes BORROWED     |
+| 3 | `borrow_shouldRejectAlreadyBorrowedItem` | Throws exception            |
+| 4 | `returnItem_shouldMarkItemAsAvailable`   | Status becomes AVAILABLE    |
+| 5 | `returnItem_shouldRejectAvailableItem`   | Throws exception            |
+| 6 | `retire_shouldMarkItemAsRetired`         | Status becomes RETIRED      |
+| 7 | `retire_shouldRejectBorrowedItem`        | Throws exception            |
+| 8 | `retire_shouldRejectAlreadyRetiredItem`  | Throws exception            |
+
+We'll also consider whether a retired item can be borrowed, since that is another important invalid transition.
+
+## **2. Create the test file**
+
+Create:
+
+```
+src/test/java/library/model/LibraryItemTest.java
+```
+
+Start with these imports:
+
+```
+package library.model;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
+
+class LibraryItemTest {
+}
+```
+
+## **3. First test: Initial status**
+
+Write:
+
+```
+newItem_shouldBeAvailable()
+```
+
+Your test should:
+
+1. Create a `LibraryItem` using `"B001"`, `"Clean Code"`, and `ItemType.BOOK`.
+2. Verify that `getStatus()` returns `ItemStatus.AVAILABLE`.
+
+Try implementing this first test yourself. Show me your code, and we'll review it before proceeding.
