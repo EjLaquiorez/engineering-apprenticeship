@@ -11,4 +11,13 @@ class LibraryItemTest {
 
 		assertEquals(ItemStatus.AVAILABLE, item.getStatus());
 	}
+
+	@Test
+	void borrow_shouldMarkItemAsBorrowed() {
+		LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+
+		item.borrow();
+
+		assertEquals(ItemStatus.BORROWED, item.getStatus());
+	}
 }
