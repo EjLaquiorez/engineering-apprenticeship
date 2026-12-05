@@ -88,5 +88,24 @@ class BorrowingTransactionTest {
 		assertThrows(IllegalArgumentException.class,
 				() -> transaction.recordReturn(returnDate));
 	}
+
+	@Test
+	void recordReturn_shouldRejectSecondReturn() {
+		Member member = new Member(1, "John");
+		LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+
+		LocalDate borrowDate = LocalDate.of(2026, 1, 10);
+		LocalDate dueDate = LocalDate.of(2026, 1, 15);
+
+		BorrowingTransaction transaction = new BorrowingTransaction(
+				"T001", member, item, borrowDate, dueDate);
+		LocalDate firstReturnDate = LocalDate.of(2026, 1, 20);
+		LocalDate secondReturnDate = LocalDate.of(2026, 1, 21);
+
+		transaction.recordReturn(firstReturnDate);
+
+		assertThrows(IllegalStateException.class,
+				() -> transaction.recordReturn(secondReturnDate));
+	}
 }
 
