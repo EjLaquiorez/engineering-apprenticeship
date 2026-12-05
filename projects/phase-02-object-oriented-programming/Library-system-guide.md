@@ -11526,3 +11526,43 @@ Your test should:
 2. Verify that `getStatus()` returns `ItemStatus.AVAILABLE`.
 
 Try implementing this first test yourself. Show me your code, and we'll review it before proceeding.
+
+Correct! Your first `LibraryItem` test is implemented properly.
+
+### **Review:&#x20;**`newItem_shouldBeAvailable()`
+
+```
+LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+
+assertEquals(ItemStatus.AVAILABLE, item.getStatus());
+```
+
+This verifies that the constructor initializes every new library item with the `AVAILABLE` status.
+
+You're testing the object's initial state, just as we did with `BorrowingTransaction`.
+
+### **Testing progress**
+
+1 test reviewed
+
+### **Test 2: Borrow an available item**
+
+Now let's test the transition:
+
+`AVAILABLE` → `BORROWED`
+
+Create a test named:
+
+```
+borrow_shouldMarkItemAsBorrowed()
+```
+
+Your test should:
+
+1. Create a new available library item.
+2. Call `item.borrow()`.
+3. Verify that its status is `ItemStatus.BORROWED`.
+
+Use `assertEquals()` as you did in your first test.
+
+Show me your implementation when ready.
