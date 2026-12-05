@@ -11383,4 +11383,44 @@ Your test should:
 
 Use January 20 and January 21, 2026, for the two return dates.
 
-Try implementing it yourself. After reviewing that test, we'll run the complete test suite.
+Try implementing it yourself. After reviewing that test, we'll run the complete test suite. 
+
+Excellent! Your sixth test is correct. You've successfully covered all the behaviors we identified for `BorrowingTransaction`.
+
+### **Review:&#x20;**`recordReturn_shouldRejectSecondReturn()`
+
+Your test follows the correct sequence:
+
+1. Create a transaction.
+2. Record the first return date (January 20).
+3. Attempt a second return (January 21).
+4. Verify that `IllegalStateException` is thrown.
+
+This verifies that a completed transaction cannot be modified by recording another return date.
+
+### **BorrowingTransaction testing progress**
+
+6 tests reviewed
+
+| Test                                            | Behavior                    |
+| ----------------------------------------------- | --------------------------- |
+| `newTransaction_shouldBeActive`                 | Initial active state        |
+| `newTransaction_shouldHaveNullReturnDate`       | Initial return date is null |
+| `recordReturn_shouldCompleteTransaction`        | Successful return           |
+| `recordReturn_shouldRejectNullDate`             | Rejects null                |
+| `recordReturn_shouldRejectDateBeforeBorrowDate` | Rejects invalid date        |
+| `recordReturn_shouldRejectSecondReturn`         | Prevents duplicate return   |
+
+### **Next step: Run the complete build**
+
+From your project root, execute:
+
+```
+gradle build
+```
+
+This checks compilation and runs the tests across your project, not just `BorrowingTransactionTest`.
+
+Send me the output when it finishes.
+
+After confirming success, we'll review `LibraryItem` testing and identify any missing test cases before writing more code.
