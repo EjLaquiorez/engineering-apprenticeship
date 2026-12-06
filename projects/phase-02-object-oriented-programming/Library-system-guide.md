@@ -11620,3 +11620,63 @@ Your test should:
 You'll need the `assertThrows` static import.
 
 Try implementing it yourself, then show me your updated class.
+
+Correct! Your third test is implemented properly.
+
+### **Review:&#x20;**`borrow_shouldRejectAlreadyBorrowedItem()`
+
+```
+LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+item.borrow();
+
+assertThrows(IllegalStateException.class, item::borrow);
+```
+
+I particularly like your use of a **method reference**:
+
+```
+item::borrow
+```
+
+This is equivalent to:
+
+```
+() -> item.borrow()
+```
+
+Both tell JUnit which operation to execute and check for the expected exception.
+
+Your test verifies that:
+
+- The first borrowing succeeds.
+- The second borrowing is rejected.
+- The exception is `IllegalStateException`.
+
+### **Testing progress**
+
+3 tests reviewed
+
+1. `newItem_shouldBeAvailable()`
+2. `borrow_shouldMarkItemAsBorrowed()`
+3. `borrow_shouldRejectAlreadyBorrowedItem()`
+
+### **Test 4: Return a borrowed item**
+
+Now let's test the reverse transition:
+
+`BORROWED` → `AVAILABLE`
+
+Create a test named:
+
+```
+returnItem_shouldMarkItemAsAvailable()
+```
+
+Your test should:
+
+1. Create a library item.
+2. Borrow it first.
+3. Call `item.returnItem()`.
+4. Verify that its status is `ItemStatus.AVAILABLE`.
+
+Try implementing this one yourself. We'll review it before moving to the invalid return scenario.
