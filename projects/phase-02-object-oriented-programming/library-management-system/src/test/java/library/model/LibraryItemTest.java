@@ -39,4 +39,11 @@ class LibraryItemTest {
 
 		assertEquals(ItemStatus.AVAILABLE, item.getStatus());
 	}
+
+	@Test
+	void returnItem_shouldRejectAvailableItem() {
+		LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+
+		assertThrows(IllegalStateException.class, item::returnItem);
+	}
 }
