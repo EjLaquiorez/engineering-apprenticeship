@@ -29,4 +29,14 @@ class LibraryItemTest {
 
 		assertThrows(IllegalStateException.class, item::borrow);
 	}
+
+	@Test
+	void returnItem_shouldMarkItemAsAvailable() {
+		LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+		item.borrow();
+
+		item.returnItem();
+
+		assertEquals(ItemStatus.AVAILABLE, item.getStatus());
+	}
 }
