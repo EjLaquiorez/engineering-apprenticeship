@@ -11680,3 +11680,66 @@ Your test should:
 4. Verify that its status is `ItemStatus.AVAILABLE`.
 
 Try implementing this one yourself. We'll review it before moving to the invalid return scenario.
+
+Correct! Your fourth test is implemented properly.
+
+### **Review:&#x20;**`returnItem_shouldMarkItemAsAvailable()`
+
+```
+LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+item.borrow();
+
+item.returnItem();
+
+assertEquals(ItemStatus.AVAILABLE, item.getStatus());
+```
+
+You correctly established the initial state before testing the return operation.
+
+This verifies the transition:
+
+`AVAILABLE` → `BORROWED` → `AVAILABLE`
+
+It also confirms that `returnItem()` restores the item's availability.
+
+### **Testing progress**
+
+4 tests reviewed
+
+1. `newItem_shouldBeAvailable()`
+2. `borrow_shouldMarkItemAsBorrowed()`
+3. `borrow_shouldRejectAlreadyBorrowedItem()`
+4. `returnItem_shouldMarkItemAsAvailable()`
+
+### **Test 5: Reject returning an available item**
+
+Your `returnItem()` method contains this validation:
+
+```
+if (status != ItemStatus.BORROWED) {
+    throw new IllegalStateException("Item is not currently borrowed.");
+}
+```
+
+We need to verify that an item cannot be returned when it hasn't been borrowed.
+
+Create:
+
+```
+returnItem_shouldRejectAvailableItem()
+```
+
+Your test should:
+
+1. Create a new library item.
+2. Do not call `borrow()`.
+3. Call `returnItem()` inside `assertThrows()`.
+4. Expect `IllegalStateException`.
+
+Use a method reference if you like:
+
+```
+item::returnItem
+```
+
+Show me your implementation when ready.
