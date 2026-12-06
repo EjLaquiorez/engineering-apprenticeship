@@ -46,4 +46,13 @@ class LibraryItemTest {
 
 		assertThrows(IllegalStateException.class, item::returnItem);
 	}
+
+	@Test
+	void retire_shouldMarkItemAsRetired() {
+		LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+
+		item.retire();
+
+		assertEquals(ItemStatus.RETIRED, item.getStatus());
+	}
 }
