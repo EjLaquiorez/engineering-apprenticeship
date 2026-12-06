@@ -11743,3 +11743,51 @@ item::returnItem
 ```
 
 Show me your implementation when ready.
+
+Correct! Your fifth test is implemented properly.
+
+### **Review:&#x20;**`returnItem_shouldRejectAvailableItem()`
+
+```
+LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+
+assertThrows(IllegalStateException.class, item::returnItem);
+```
+
+This is a good negative test because you deliberately leave the item in its initial `AVAILABLE` state.
+
+You verify that calling `returnItem()` in that state is rejected.
+
+**Design principle:** An object's methods should enforce valid state transitions and prevent invalid operations.
+
+### **Testing progress**
+
+5 tests reviewed
+
+1. `newItem_shouldBeAvailable()`
+2. `borrow_shouldMarkItemAsBorrowed()`
+3. `borrow_shouldRejectAlreadyBorrowedItem()`
+4. `returnItem_shouldMarkItemAsAvailable()`
+5. `returnItem_shouldRejectAvailableItem()`
+
+### **Test 6: Retire an available item**
+
+Now let's test another valid transition:
+
+`AVAILABLE` → `RETIRED`
+
+Create a test named:
+
+```
+retire_shouldMarkItemAsRetired()
+```
+
+Your test should:
+
+1. Create a new library item.
+2. Call `item.retire()`.
+3. Verify that its status is `ItemStatus.RETIRED`.
+
+Use `assertEquals()` as before.
+
+Show me your implementation, and we'll review it before testing invalid retirement attempts.
