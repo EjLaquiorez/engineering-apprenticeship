@@ -11566,3 +11566,57 @@ Your test should:
 Use `assertEquals()` as you did in your first test.
 
 Show me your implementation when ready.
+
+Correct! Your second test is implemented properly.
+
+### **Review:&#x20;**`borrow_shouldMarkItemAsBorrowed()`
+
+You followed the correct sequence:
+
+1. Create an available item.
+2. Call `item.borrow()`.
+3. Verify that its status changes to `BORROWED`.
+
+```
+item.borrow();
+
+assertEquals(ItemStatus.BORROWED, item.getStatus());
+```
+
+This confirms that your `borrow()` method performs the expected state transition.
+
+### **Testing progress**
+
+2 tests reviewed
+
+1. `newItem_shouldBeAvailable()`
+2. `borrow_shouldMarkItemAsBorrowed()`
+
+### **Test 3: Reject borrowing an already borrowed item**
+
+Your `borrow()` method contains this validation:
+
+```
+if (status != ItemStatus.AVAILABLE) {
+    throw new IllegalStateException("Item is not available for borrowing.");
+}
+```
+
+We need to verify that an item cannot be borrowed twice.
+
+Create a test named:
+
+```
+borrow_shouldRejectAlreadyBorrowedItem()
+```
+
+Your test should:
+
+1. Create a library item.
+2. Borrow it once.
+3. Attempt to borrow it again.
+4. Verify that `IllegalStateException` is thrown.
+
+You'll need the `assertThrows` static import.
+
+Try implementing it yourself, then show me your updated class.
