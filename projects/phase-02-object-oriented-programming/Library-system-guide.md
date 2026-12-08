@@ -11855,3 +11855,68 @@ Your test should:
 Use `assertThrows()` and a method reference if you prefer.
 
 Show me your implementation when ready.
+
+Your seventh test is correct! The setup and expected exception are both appropriate.
+
+### **Review:&#x20;**`retire_shouldRejectBorrowedItemOnce()`
+
+```
+LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+item.borrow();
+
+assertThrows(IllegalStateException.class, item::retire);
+```
+
+You correctly:
+
+1. Created an available item.
+2. Changed its state to `BORROWED`.
+3. Attempted to retire it.
+4. Verified that the operation throws `IllegalStateException`.
+
+**Small naming improvement:** Consider changing `retire_shouldRejectBorrowedItemOnce()` to:
+
+```
+retire_shouldRejectBorrowedItem()
+```
+
+The word `Once` isn't necessary because this test isn't checking repeated attempts.
+
+### **Testing progress**
+
+7 tests reviewed
+
+1. `newItem_shouldBeAvailable()`
+2. `borrow_shouldMarkItemAsBorrowed()`
+3. `borrow_shouldRejectAlreadyBorrowedItem()`
+4. `returnItem_shouldMarkItemAsAvailable()`
+5. `returnItem_shouldRejectAvailableItem()`
+6. `retire_shouldMarkItemAsRetired()`
+7. `retire_shouldRejectBorrowedItem()`
+
+### **Test 8: Reject retiring an already retired item**
+
+Your `retire()` method also prevents this:
+
+```
+if (status == ItemStatus.RETIRED) {
+    throw new IllegalStateException("Item is already retired.");
+}
+```
+
+Create a test named:
+
+```
+retire_shouldRejectAlreadyRetiredItem()
+```
+
+Your test should:
+
+1. Create a library item.
+2. Retire it once.
+3. Attempt to retire it again.
+4. Verify that `IllegalStateException` is thrown.
+
+Use `assertThrows()` with `item::retire`.
+
+Show me your implementation. After that, we'll examine one additional state transition: whether a retired item can be borrowed.
