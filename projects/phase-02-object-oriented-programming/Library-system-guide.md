@@ -11920,3 +11920,50 @@ Your test should:
 Use `assertThrows()` with `item::retire`.
 
 Show me your implementation. After that, we'll examine one additional state transition: whether a retired item can be borrowed.
+
+Excellent. Your **eighth test is correct**, and the naming is now consistent.
+
+## **Review:&#x20;**`LibraryItemTest`
+
+8 tests reviewed
+
+| Test                                     | What it verifies                 | Result  |
+| ---------------------------------------- | -------------------------------- | ------- |
+| `newItem_shouldBeAvailable`              | Initial state is AVAILABLE       | Correct |
+| `borrow_shouldMarkItemAsBorrowed`        | Successful borrowing             | Correct |
+| `borrow_shouldRejectAlreadyBorrowedItem` | Cannot borrow twice              | Correct |
+| `returnItem_shouldMarkItemAsAvailable`   | Successful return                | Correct |
+| `returnItem_shouldRejectAvailableItem`   | Cannot return an unborrowed item | Correct |
+| `retire_shouldMarkItemAsRetired`         | Successful retirement            | Correct |
+| `retire_shouldRejectBorrowedItem`        | Cannot retire a borrowed item    | Correct |
+| `retire_shouldRejectAlreadyRetiredItem`  | Cannot retire twice              | Correct |
+
+Your use of `assertThrows()` with method references is also correct:
+
+```
+assertThrows(IllegalStateException.class, item::retire);
+```
+
+It verifies that the method rejects an invalid state transition.
+
+## **One additional test worth adding**
+
+There's one important transition we haven't explicitly tested:
+
+**Can a retired item be borrowed again?**
+
+Our intended rule is that retirement is permanent. A retired item must never return to circulation.
+
+Add this test:
+
+`borrow_shouldRejectRetiredItem()`
+
+Think through the three steps:
+
+1. Create a new item.
+2. Retire it.
+3. Attempt to borrow it and assert that `IllegalStateException` is thrown.
+
+This tests an important business rule, not just another line of code.
+
+After adding it, we'll run `gradle build` and review the results.
