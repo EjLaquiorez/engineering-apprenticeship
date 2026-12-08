@@ -11791,3 +11791,67 @@ Your test should:
 Use `assertEquals()` as before.
 
 Show me your implementation, and we'll review it before testing invalid retirement attempts.
+
+Your sixth test is logically correct! There's just **one small spelling mistake** in your assertion.
+
+You wrote:
+
+```
+assertEquaals(ItemStatus.RETIRED, item.getStatus());
+```
+
+Correct it to:
+
+```
+assertEquals(ItemStatus.RETIRED, item.getStatus());
+```
+
+### **Review:&#x20;**`retire_shouldMarkItemAsRetired()`
+
+Your test correctly follows the expected sequence:
+
+1. Create an available item.
+2. Call `item.retire()`.
+3. Verify that the status becomes `RETIRED`.
+
+This tests the valid transition:
+
+`AVAILABLE` → `RETIRED`
+
+### **Testing progress**
+
+6 tests reviewed
+
+1. `newItem_shouldBeAvailable()`
+2. `borrow_shouldMarkItemAsBorrowed()`
+3. `borrow_shouldRejectAlreadyBorrowedItem()`
+4. `returnItem_shouldMarkItemAsAvailable()`
+5. `returnItem_shouldRejectAvailableItem()`
+6. `retire_shouldMarkItemAsRetired()`
+
+### **Test 7: Reject retiring a borrowed item**
+
+Your `retire()` method explicitly prevents this:
+
+```
+if (status == ItemStatus.BORROWED) {
+    throw new IllegalStateException("Item cannot be retired while borrowed.");
+}
+```
+
+Create a test named:
+
+```
+retire_shouldRejectBorrowedItem()
+```
+
+Your test should:
+
+1. Create a library item.
+2. Borrow the item.
+3. Attempt to retire it.
+4. Verify that `IllegalStateException` is thrown.
+
+Use `assertThrows()` and a method reference if you prefer.
+
+Show me your implementation when ready.
