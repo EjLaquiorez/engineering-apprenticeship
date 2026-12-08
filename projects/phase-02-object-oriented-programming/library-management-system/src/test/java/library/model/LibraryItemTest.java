@@ -57,9 +57,17 @@ class LibraryItemTest {
 	}
 
 	@Test
-	void retire_shouldRejectBorrowedItemOnce() {
+	void retire_shouldRejectBorrowedItem() {
 		LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
 		item.borrow();
+
+		assertThrows(IllegalStateException.class, item::retire);
+	}
+
+	@Test
+	void retire_shouldRejectAlreadyRetiredItem() {
+		LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+		item.retire();
 
 		assertThrows(IllegalStateException.class, item::retire);
 	}
