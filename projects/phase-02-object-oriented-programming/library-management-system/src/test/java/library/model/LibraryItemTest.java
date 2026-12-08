@@ -55,4 +55,12 @@ class LibraryItemTest {
 
 		assertEquals(ItemStatus.RETIRED, item.getStatus());
 	}
+
+	@Test
+	void retire_shouldRejectBorrowedItemOnce() {
+		LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+		item.borrow();
+
+		assertThrows(IllegalStateException.class, item::retire);
+	}
 }
