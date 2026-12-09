@@ -11995,3 +11995,36 @@ Your `LibraryItem` should follow this rule:
 This verifies that retirement is permanent.
 
 Add the test, then send me your updated `LibraryItemTest.java`. We'll review it before running the build.
+
+Excellent! Your ninth test is correct. It verifies that a retired item cannot re-enter circulation.
+
+## `LibraryItemTest.java`**&#x20;review**
+
+9 tests reviewed
+
+All nine tests are correctly structured and cover the important state transitions and invalid operations.
+
+Your coverage now includes:
+
+| Initial state | Operation      | Expected result |
+| ------------- | -------------- | --------------- |
+| AVAILABLE     | `borrow()`     | BORROWED        |
+| AVAILABLE     | `returnItem()` | Exception       |
+| AVAILABLE     | `retire()`     | RETIRED         |
+| BORROWED      | `borrow()`     | Exception       |
+| BORROWED      | `returnItem()` | AVAILABLE       |
+| BORROWED      | `retire()`     | Exception       |
+| RETIRED       | `borrow()`     | Exception       |
+| RETIRED       | `retire()`     | Exception       |
+
+## **Next step: Run the tests**
+
+From your Library Management System project root, execute:
+
+```
+gradle build
+```
+
+This will compile your project and run its tests.
+
+**Send me the build output**, especially the final `BUILD SUCCESSFUL` or `BUILD FAILED` message. Then we'll mark `LibraryItemTest` as reviewed and move to `MemberTest`.
