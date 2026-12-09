@@ -11967,3 +11967,31 @@ Think through the three steps:
 This tests an important business rule, not just another line of code.
 
 After adding it, we'll run `gradle build` and review the results.
+
+Let's add the ninth test to `LibraryItemTest`.
+
+### **Test 9: Borrowing a retired item must fail**
+
+Add this method at the bottom of your test class:
+
+```
+@Test
+void borrow_shouldRejectRetiredItem() {
+    LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+    item.retire();
+
+    assertThrows(IllegalStateException.class, item::borrow);
+}
+```
+
+**Why are we testing this?**
+
+Your `LibraryItem` should follow this rule:
+
+- `AVAILABLE` → can be borrowed.
+- `BORROWED` → cannot be borrowed again.
+- `RETIRED` → can never be borrowed again.
+
+This verifies that retirement is permanent.
+
+Add the test, then send me your updated `LibraryItemTest.java`. We'll review it before running the build.
