@@ -12129,3 +12129,43 @@ Your test should:
 3. Assert that the status is `MemberStatus.INACTIVE`.
 
 Send me your implementation for review before we continue.
+
+Correct! Your second test is well implemented.
+
+```
+@Test
+void deactivate_shouldMarkMemberAsInactive() {
+    Member member = new Member(1, "John");
+
+    member.deactivate();
+
+    assertEquals(MemberStatus.INACTIVE, member.getStatus());
+}
+```
+
+It verifies the expected state transition:
+
+`ACTIVE → INACTIVE`
+
+2 tests reviewed
+
+## **Step 3: Test member activation**
+
+Now let's test the opposite transition.
+
+A member who was previously deactivated should be able to become active again.
+
+Create a test named:
+
+```
+activate_shouldMarkMemberAsActive()
+```
+
+Think through the sequence:
+
+1. Create a member (initially ACTIVE).
+2. Deactivate the member.
+3. Call `activate()`.
+4. Assert that the status is `MemberStatus.ACTIVE`.
+
+Send me your implementation for review.
