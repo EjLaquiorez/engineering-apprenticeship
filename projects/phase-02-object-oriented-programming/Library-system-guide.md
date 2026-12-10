@@ -12095,3 +12095,37 @@ new Member(1, "John");
 ```
 
 Write the test yourself and send it to me for review. We'll build the remaining tests incrementally.
+
+
+Correct! Your first `MemberTest` passes review.
+
+```
+@Test
+void newMember_shouldBeActive() {
+    Member member = new Member(1, "John");
+
+    assertEquals(MemberStatus.ACTIVE, member.getStatus());
+}
+```
+
+**Why this test matters:** It verifies the constructor's initialization behavior. Every newly registered member should start with `ACTIVE` status.
+
+Test 1 reviewed
+
+## **Step 2: Test member deactivation**
+
+Next, let's verify that calling `deactivate()` changes the member's status.
+
+Write a test named:
+
+```
+deactivate_shouldMarkMemberAsInactive()
+```
+
+Your test should:
+
+1. Create a new member.
+2. Call `member.deactivate()`.
+3. Assert that the status is `MemberStatus.INACTIVE`.
+
+Send me your implementation for review before we continue.
