@@ -12050,3 +12050,48 @@ Please share the complete contents of:
 src/test/java/library/model/MemberTest.java
 
 We'll review it one test at a time, just as we did with LibraryItemTest.
+
+That's fine. We haven't created `MemberTest.java` yet, so we'll build it from scratch.
+
+Before writing tests, let's confirm what behavior `Member` is responsible for.
+
+Based on our implementation, `Member` has these responsibilities:
+
+1. Store its member ID.
+2. Store and update its name.
+3. Start with `ACTIVE` status.
+4. Allow activation and deactivation.
+
+We'll write tests for these behaviors.
+
+## **Step 1: Create&#x20;**`MemberTest.java`
+
+Create the file here:
+
+```
+src/test/java/library/model/MemberTest.java
+```
+
+Start with the package declaration, imports, and empty test class:
+
+```
+package library.model;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+class MemberTest {
+
+}
+```
+
+**Your first test:** Verify that a newly created member has `ACTIVE` status.
+
+Use the constructor:
+
+```
+new Member(1, "John");
+```
+
+Write the test yourself and send it to me for review. We'll build the remaining tests incrementally.
