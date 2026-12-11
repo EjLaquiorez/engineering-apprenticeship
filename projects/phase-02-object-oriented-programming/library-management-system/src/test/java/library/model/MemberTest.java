@@ -20,4 +20,14 @@ class MemberTest {
 
 		assertEquals(MemberStatus.INACTIVE, member.getStatus());
 	}
+
+	@Test
+	void activate_shouldMarkMemberAsActive() {
+		Member member = new Member(1, "John");
+
+		member.deactivate();
+		member.activate();
+
+		assertEquals(MemberStatus.ACTIVE, member.getStatus());
+	}
 }
