@@ -12169,3 +12169,45 @@ Think through the sequence:
 4. Assert that the status is `MemberStatus.ACTIVE`.
 
 Send me your implementation for review.
+
+Excellent! Your third test is correct.
+
+```
+@Test
+void activate_shouldMarkMemberAsActive() {
+    Member member = new Member(1, "John");
+
+    member.deactivate();
+    member.activate();
+
+    assertEquals(MemberStatus.ACTIVE, member.getStatus());
+}
+```
+
+It verifies the complete state transition:
+
+`ACTIVE → INACTIVE → ACTIVE`
+
+This is important because activation should restore a previously deactivated member.
+
+3 tests reviewed
+
+## **Step 4: Test updating a member's name**
+
+Your `Member` class also has a `setName()` method. We should verify that it updates the member's name correctly.
+
+Create a test named:
+
+```
+setName_shouldUpdateMemberName()
+```
+
+Your test should:
+
+1. Create a member named `"John"`.
+2. Change the name to `"Michael"` using `setName()`.
+3. Verify the result using `getName()`.
+
+**Question:** Which JUnit assertion should you use to verify that the actual name is `"Michael"`?
+
+Use that assertion in your fourth test and send me the implementation.
