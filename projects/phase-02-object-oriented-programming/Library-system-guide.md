@@ -12256,3 +12256,40 @@ Your test should:
 This verifies that the constructor correctly stores the member's identity.
 
 Send me your updated `MemberTest.java` for review.
+
+Correct! Your fifth test is well implemented.
+
+```
+@Test
+void newMember_shouldKeepAssignedMemberId() {
+    Member member = new Member(1, "John");
+
+    assertEquals(1, member.getMemberId());
+}
+```
+
+It verifies that the constructor correctly assigns the member ID and that the getter returns the expected value.
+
+One clarification: `final` prevents reassignment of `memberId` inside the class. This test verifies the constructor and getter behavior, rather than directly proving that reassignment is impossible.
+
+5 tests reviewed
+
+## **Step 6: Test that the initial name is stored correctly**
+
+We've tested updating a member's name. Let's also test the initial name supplied to the constructor.
+
+Create a test named:
+
+```
+newMember_shouldKeepAssignedName()
+```
+
+Your test should:
+
+1. Create a member with the name `"John"`.
+2. Use `getName()` to retrieve the name.
+3. Assert that the result is `"John"`.
+
+This completes our basic constructor and getter coverage.
+
+Send me your updated test class for review.
