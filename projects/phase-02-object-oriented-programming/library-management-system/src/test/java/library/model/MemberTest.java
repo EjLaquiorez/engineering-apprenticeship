@@ -20,7 +20,7 @@ class MemberTest {
 	}
 
 	@Test
-	void newMember_shouldKeepAssignedNameValue() {
+	void newMember_shouldKeepAssignedName() {
 		Member member = new Member(1, "John");
 
 		assertEquals("John", member.getName());
