@@ -20,7 +20,14 @@ class MemberTest {
 	}
 
 	@Test
-	void deactivate_shouldMarkMemberAsInactive() {
+	void newMember_shouldKeepAssignedNameValue() {
+		Member member = new Member(1, "John");
+
+		assertEquals("John", member.getName());
+	}
+
+	@Test
+	void deactivate_shouldSetStatusToInactive() {
 		Member member = new Member(1, "John");
 
 		member.deactivate();
