@@ -12211,3 +12211,48 @@ Your test should:
 **Question:** Which JUnit assertion should you use to verify that the actual name is `"Michael"`?
 
 Use that assertion in your fourth test and send me the implementation.
+
+Correct! Your fourth test is implemented properly.
+
+```
+@Test
+void setName_shouldUpdateMemberName() {
+    Member member = new Member(1, "John");
+
+    member.setName("Michael");
+
+    assertEquals("Michael", member.getName());
+}
+```
+
+You correctly used `assertEquals()` to compare the expected name with the actual name.
+
+4 tests reviewed
+
+## **Step 5: Test that the member ID remains unchanged**
+
+Let's verify another important design decision in `Member`.
+
+Remember, `memberId` is declared as:
+
+```
+private final int memberId;
+```
+
+That means the ID cannot be reassigned after the object is constructed.
+
+Write a test named:
+
+```
+newMember_shouldKeepAssignedMemberId()
+```
+
+Your test should:
+
+1. Create a member with ID `1`.
+2. Retrieve its ID using `getMemberId()`.
+3. Assert that the ID is `1`.
+
+This verifies that the constructor correctly stores the member's identity.
+
+Send me your updated `MemberTest.java` for review.
