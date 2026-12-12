@@ -30,4 +30,13 @@ class MemberTest {
 
 		assertEquals(MemberStatus.ACTIVE, member.getStatus());
 	}
+
+	@Test
+	void setName_shouldUpdateMemberName() {
+		Member member = new Member(1, "John");
+
+		member.setName("Michael");
+
+		assertEquals("Michael", member.getName());
+	}
 }
