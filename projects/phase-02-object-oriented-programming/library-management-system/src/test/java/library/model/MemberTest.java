@@ -13,6 +13,13 @@ class MemberTest {
 	}
 
 	@Test
+	void newMember_shouldKeepAssignedMemberId() {
+		Member member = new Member(1, "John");
+
+		assertEquals(1, member.getMemberId());
+	}
+
+	@Test
 	void deactivate_shouldMarkMemberAsInactive() {
 		Member member = new Member(1, "John");
 
