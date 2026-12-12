@@ -12293,3 +12293,57 @@ Your test should:
 This completes our basic constructor and getter coverage.
 
 Send me your updated test class for review.
+
+Excellent! Your sixth test is correct.
+
+```
+@Test
+void newMember_shouldKeepAssignedName() {
+    Member member = new Member(1, "John");
+
+    assertEquals("John", member.getName());
+}
+```
+
+It verifies that the constructor stores the supplied name correctly.
+
+I also noticed you renamed:
+
+```
+deactivate_shouldMarkMemberAsInactive()
+```
+
+to:
+
+```
+deactivate_shouldSetStatusToInactive()
+```
+
+Both names are valid. Your new name is clear and consistent with the expected behavior.
+
+## **MemberTest review**
+
+6 tests reviewed
+
+| Test                                   | Behavior covered         |
+| -------------------------------------- | ------------------------ |
+| `newMember_shouldBeActive`             | Default status           |
+| `newMember_shouldKeepAssignedMemberId` | Constructor assigns ID   |
+| `newMember_shouldKeepAssignedName`     | Constructor assigns name |
+| `deactivate_shouldSetStatusToInactive` | Deactivation             |
+| `activate_shouldMarkMemberAsActive`    | Reactivation             |
+| `setName_shouldUpdateMemberName`       | Name modification        |
+
+All six tests look correct.
+
+## **Next step: Build verification**
+
+Run this from your project root:
+
+```
+gradle build
+```
+
+Send me the output.
+
+If successful, we'll mark `MemberTest` complete and review the overall test coverage of your Library Management System before deciding what comes next.
