@@ -12383,3 +12383,43 @@ Before moving forward, I want to inspect the current project structure and test 
 Please share your current src/test/java directory structure, including the package folders and test files.
 
 We'll identify any missing tests before considering this testing milestone complete.
+
+Thanks! I can see your project structure clearly. Your test directory is organized by package, which is the right approach: tests mirror the packages of the classes they test.
+
+## **What I can see**
+
+**Main source**
+
+```
+src/main/java/library/
+├── model/
+│   ├── ItemStatus.java
+│   ├── ItemType.java
+│   ├── LibraryItem.java
+│   ├── Member.java
+│   └── MemberStatus.java
+├── service/
+│   ├── BorrowingService.java
+│   └── LateFeeCalculator.java
+└── Main.java
+```
+
+**Test source (visible portion)**
+
+```
+src/test/java/library/
+└── model/
+    ├── BorrowingTransactionTest.java
+    ├── LibraryItemTest.java
+    └── MemberTest.java
+```
+
+## **Two things to verify**
+
+1\. **Service tests:** I can't see whether `BorrowingServiceTest.java` and `LateFeeCalculatorTest.java` are under a `service` test package because the screenshot cuts off below `model`.
+
+2\. **BorrowingTransaction.java:** I don't see this file in the visible `src/main/java/library/model/` listing, although your `BorrowingTransactionTest` exists and your earlier build succeeded. Let's confirm its location.
+
+**Could you send another screenshot with the&#x20;**`src/test/java/library`**&#x20;tree scrolled down and the complete&#x20;**`src/main/java/library/model`**&#x20;listing visible?**
+
+Then we can verify the structure before deciding whether any test coverage is missing.
