@@ -12423,3 +12423,61 @@ src/test/java/library/
 **Could you send another screenshot with the&#x20;**`src/test/java/library`**&#x20;tree scrolled down and the complete&#x20;**`src/main/java/library/model`**&#x20;listing visible?**
 
 Then we can verify the structure before deciding whether any test coverage is missing.
+
+Thanks! This screenshot gives us a better view of your project structure.
+
+Your test directory is organized correctly. You have separate `model` and `service` test packages, matching your production packages.
+
+## **1. Structure review**
+
+Package organization looks correct
+
+Based on the screenshot:
+
+```
+src/
+├── main/java/library/
+│   ├── model/
+│   │   ├── LibraryItem.java
+│   │   ├── Member.java
+│   │   └── MemberStatus.java
+│   ├── service/
+│   │   ├── BorrowingService.java
+│   │   └── LateFeeCalculator.java
+│   └── Main.java
+│
+└── test/java/library/
+    ├── model/
+    │   ├── BorrowingTransactionTest.java
+    │   ├── LibraryItemTest.java
+    │   └── MemberTest.java
+    └── service/
+```
+
+The `service` test folder is collapsed, so I cannot yet confirm its contents.
+
+## **2. Two things to verify**
+
+**A. Service tests**
+
+We previously reviewed:
+
+- `BorrowingServiceTest.java` — 5 tests
+- `LateFeeCalculatorTest.java` — 6 tests
+
+I want to confirm both files are actually inside `src/test/java/library/service/`.
+
+**B. BorrowingTransaction source file**
+
+I can see `BorrowingTransactionTest.java`, but `BorrowingTransaction.java` isn't visible in the current screenshot.
+
+Since your tests compile successfully, I don't want to assume anything is missing. Let's just verify its location.
+
+## **Next step**
+
+Please do two small things:
+
+1. Expand `src/test/java/library/service/` in VS Code.
+2. Use `Ctrl + P`, type `BorrowingTransaction.java`, and check whether VS Code finds the file.
+
+Send me the result. Then we'll finish the structural review and identify any remaining testing gaps.
