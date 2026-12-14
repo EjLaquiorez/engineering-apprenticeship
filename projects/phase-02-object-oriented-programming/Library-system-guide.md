@@ -12501,3 +12501,52 @@ Our structural review is nearly complete.
 - `LateFeeCalculatorTest.java`
 
 Once confirmed, we'll finalize the testing structure review and identify any remaining gaps.
+
+Perfect! That confirms both service test files are present.
+
+Project test structure verified
+
+## **Final testing structure**
+
+Your project now has five test classes organized into two packages:
+
+```
+src/test/java/library/
+├── model/
+│   ├── BorrowingTransactionTest.java
+│   ├── LibraryItemTest.java
+│   └── MemberTest.java
+└── service/
+    ├── BorrowingServiceTest.java
+    └── LateFeeCalculatorTest.java
+```
+
+### **Testing results**
+
+| Test class               | Tests  |
+| ------------------------ | ------ |
+| BorrowingTransactionTest | 6      |
+| LibraryItemTest          | 9      |
+| MemberTest               | 6      |
+| BorrowingServiceTest     | 5      |
+| LateFeeCalculatorTest    | 6      |
+| **Total**                | **32** |
+
+All 32 tests passed in your latest `gradle test` run.
+
+## **Next: Test coverage audit**
+
+Before declaring testing complete, let's distinguish two things:
+
+- **Test execution:** Does the code pass the tests?
+- **Test coverage:** Have we tested the important business rules and failure scenarios?
+
+Passing 32 tests doesn't automatically mean every requirement is covered.
+
+Let's start with `BorrowingService`.
+
+**One scenario to investigate:** What happens when a member attempts to borrow a `RETIRED` item?
+
+Your `LibraryItem` already prevents borrowing retired items, and `BorrowingService` checks item availability. However, we should verify that the service itself rejects this scenario.
+
+Would you share your current `BorrowingServiceTest.java` so we can inspect its coverage before adding anything?
