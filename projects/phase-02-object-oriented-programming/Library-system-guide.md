@@ -12550,3 +12550,32 @@ Let's start with `BorrowingService`.
 Your `LibraryItem` already prevents borrowing retired items, and `BorrowingService` checks item availability. However, we should verify that the service itself rejects this scenario.
 
 Would you share your current `BorrowingServiceTest.java` so we can inspect its coverage before adding anything?
+
+Thanks for sharing the code. I can review this, but there's a small mix-up: this is `BorrowingTransactionTest.java`, not `BorrowingServiceTest.java`.
+
+### **Quick review**
+
+This is the same transaction test class we reviewed earlier. Its six tests cover:
+
+- Initial active state.
+- Null return date.
+- Successful transaction completion.
+- Rejecting a null return date.
+- Rejecting a return date before the borrowing date.
+- Rejecting a second return.
+
+All six tests are correctly structured.
+
+BorrowingTransactionTest: 6 tests reviewed
+
+### **Let's return to our coverage audit**
+
+I specifically want to inspect `BorrowingServiceTest.java` because we're investigating whether the service rejects retired items.
+
+Please open:
+
+```
+src/test/java/library/service/BorrowingServiceTest.java
+```
+
+Copy its complete contents here. We'll review your existing tests first, without adding unnecessary duplicate tests.
