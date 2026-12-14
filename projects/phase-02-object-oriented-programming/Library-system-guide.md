@@ -12551,31 +12551,57 @@ Your `LibraryItem` already prevents borrowing retired items, and `BorrowingServi
 
 Would you share your current `BorrowingServiceTest.java` so we can inspect its coverage before adding anything?
 
-Thanks for sharing the code. I can review this, but there's a small mix-up: this is `BorrowingTransactionTest.java`, not `BorrowingServiceTest.java`.
+Now we have the correct `BorrowingServiceTest.java`. Let's review its five existing tests.
 
-### **Quick review**
+## **1. Existing test coverage**
 
-This is the same transaction test class we reviewed earlier. Its six tests cover:
+5 tests reviewed
 
-- Initial active state.
-- Null return date.
-- Successful transaction completion.
-- Rejecting a null return date.
-- Rejecting a return date before the borrowing date.
-- Rejecting a second return.
+| Test                                                         | What it verifies                              | Result  |
+| ------------------------------------------------------------ | --------------------------------------------- | ------- |
+| `borrowItem_shouldCreateTransactionAndMarkItemAsBorrowed`    | Creates a transaction and updates item status | Correct |
+| `borrowItem_shouldRejectInactiveMember`                      | Rejects inactive members                      | Correct |
+| `borrowItem_shouldRejectAlreadyBorrowedItem`                 | Prevents borrowing an unavailable item        | Correct |
+| `returnItem_shouldCompleteTransactionAndMarkItemAsAvailable` | Completes transaction and releases item       | Correct |
+| `returnItem_shouldRejectAlreadyCompletedTransaction`         | Prevents duplicate returns                    | Correct |
 
-All six tests are correctly structured.
+Your use of `assertSame()` is particularly appropriate here. You're checking that the transaction references the exact same `Member` and `LibraryItem` objects passed to the service.
 
-BorrowingTransactionTest: 6 tests reviewed
+## **2. Missing scenario: Retired items**
 
-### **Let's return to our coverage audit**
+Let's return to our original question.
 
-I specifically want to inspect `BorrowingServiceTest.java` because we're investigating whether the service rejects retired items.
-
-Please open:
+Your service checks:
 
 ```
-src/test/java/library/service/BorrowingServiceTest.java
+if (item.getStatus() != ItemStatus.AVAILABLE) {
+    throw new IllegalStateException("Item is not available for borrowing.");
+}
 ```
 
-Copy its complete contents here. We'll review your existing tests first, without adding unnecessary duplicate tests.
+This should reject both `BORROWED` and `RETIRED` items.
+
+However, we haven't explicitly tested the retired-item scenario through `BorrowingService`.
+
+### **Your next exercise**
+
+Add this test:
+
+```
+borrowItem_shouldRejectRetiredItem()
+```
+
+Expected behavior:
+
+1. Create an active member.
+2. Create a library item.
+3. Retire the item using `item.retire()`.
+4. Attempt to borrow it through `borrowingService.borrowItem()`.
+5. Assert that `IllegalStateException` is thrown.
+6. Verify that the item's status remains `RETIRED`.
+
+**Why verify the final status?**
+
+Because rejecting an operation should not accidentally change the item's state.
+
+Write the test yourself and send me your implementation. We'll review it before investigating the next coverage gap.
