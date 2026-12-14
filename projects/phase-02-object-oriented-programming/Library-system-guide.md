@@ -12481,3 +12481,23 @@ Please do two small things:
 2. Use `Ctrl + P`, type `BorrowingTransaction.java`, and check whether VS Code finds the file.
 
 Send me the result. Then we'll finish the structural review and identify any remaining testing gaps.
+
+Great! That confirms `BorrowingTransaction.java` exists. There's no missing production class.
+
+Our structural review is nearly complete.
+
+### **Current verification**
+
+| Item                        | Status            |
+| --------------------------- | ----------------- |
+| `model` source classes      | Verified          |
+| `BorrowingTransaction.java` | Confirmed present |
+| `model` test classes        | Verified          |
+| `service` test classes      | Still to confirm  |
+
+**One last thing:** Expand `src/test/java/library/service/` and tell me whether it contains:
+
+- `BorrowingServiceTest.java`
+- `LateFeeCalculatorTest.java`
+
+Once confirmed, we'll finalize the testing structure review and identify any remaining gaps.
