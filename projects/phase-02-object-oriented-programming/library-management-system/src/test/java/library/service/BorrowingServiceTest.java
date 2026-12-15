@@ -58,6 +58,20 @@ class BorrowingServiceTest {
     }
 
     @Test
+    void borrowItem_shouldRejectRetiredItem() {
+        Member member = new Member(1, "John");
+        LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+        item.retire();
+        BorrowingService borrowingService = new BorrowingService();
+
+        assertThrows(IllegalStateException.class, () -> {
+            borrowingService.borrowItem(member, item);
+        });
+
+        assertEquals(ItemStatus.RETIRED, item.getStatus());
+    }
+
+    @Test
     void returnItem_shouldCompleteTransactionAndMarkItemAsAvailable() {
         Member member = new Member(1, "John");
         LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
