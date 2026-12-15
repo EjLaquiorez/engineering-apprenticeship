@@ -12605,3 +12605,46 @@ Expected behavior:
 Because rejecting an operation should not accidentally change the item's state.
 
 Write the test yourself and send me your implementation. We'll review it before investigating the next coverage gap.
+
+Excellent! Your sixth `BorrowingServiceTest` is correct. You've implemented the retired-item scenario exactly as intended.
+
+## **Code review**
+
+```
+@Test
+void borrowItem_shouldRejectRetiredItem() {
+    Member member = new Member(1, "John");
+    LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+    item.retire();
+    BorrowingService borrowingService = new BorrowingService();
+
+    assertThrows(IllegalStateException.class, () -> {
+        borrowingService.borrowItem(member, item);
+    });
+
+    assertEquals(ItemStatus.RETIRED, item.getStatus());
+}
+```
+
+Two important things you're verifying:
+
+1. The service rejects the borrowing request.
+2. The item remains `RETIRED` after the rejected request.
+
+That second assertion is valuable because it checks that a failed operation doesn't accidentally modify the object's state.
+
+6 tests reviewed
+
+## **Next coverage question: Can inactive members return items?**
+
+Consider this scenario:
+
+- John borrows a book while his membership is active.
+- His membership is subsequently deactivated.
+- John returns the borrowed book.
+
+**Should the system allow the return?**
+
+Think about the difference between borrowing and returning. What would happen to the library if inactive members were prevented from returning borrowed items?
+
+Answer in your own words first. We'll use your reasoning to decide whether another test is necessary.
