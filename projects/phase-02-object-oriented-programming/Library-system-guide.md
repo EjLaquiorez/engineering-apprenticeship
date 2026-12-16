@@ -12683,3 +12683,43 @@ Follow this sequence:
 **Important design observation:** We should not add an active-member check to `returnItem()`. Membership status should not prevent the return of library property.
 
 Write the test yourself and send it for review.
+
+Excellent! Your seventh test is correctly implemented. You followed the business rule and tested the complete return process.
+Code review
+Your sequence is correct:
+BorrowingTransaction transaction = borrowingService.borrowItem(member, item);
+member.deactivate();
+
+borrowingService.returnItem(transaction);
+
+
+Notice the order: John borrows the item while active, then becomes inactive, and only afterward returns it.
+
+Your assertions are also correct:
+assertFalse(transaction.isActive());
+assertEquals(ItemStatus.AVAILABLE, item.getStatus());
+assertNotNull(transaction.getReturnDate());
+
+
+They verify that:
+- The transaction is completed.
+- The item becomes available.
+- The return date is recorded.
+7 tests reviewed
+Updated BorrowingService coverage
+Scenario	Status
+Successful borrowing	Covered
+Reject inactive member	Covered
+Reject already borrowed item	Covered
+Reject retired item	Covered
+Successful return	Covered
+Return by inactive member	Covered
+Reject duplicate return	Covered
+Next step: Build verification
+Run:
+gradle test
+
+
+Send me the result before we continue.
+
+One important distinction: these seven tests cover the scenarios we've identified so far. We'll still examine other business rules and edge cases before declaring the service testing complete.
