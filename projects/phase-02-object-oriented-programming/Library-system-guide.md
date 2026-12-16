@@ -12753,3 +12753,43 @@ I want to check whether we've covered these important business rules:
 We've previously reviewed these scenarios, but let's investigate whether there are any meaningful gaps.
 
 Please share your current LateFeeCalculatorTest.java in full. We'll review it before adding any tests.
+
+Thanks! I've reviewed your complete LateFeeCalculatorTest.java.
+
+Your six existing tests are well structured. Let's examine the coverage.
+1. Existing test coverage
+Test	Expected behavior	Result
+Returned on due date	₱0	Covered
+Returned before due date	₱0	Covered
+Returned 3 days late	₱15	Covered
+Active transaction, 5 days overdue	₱25	Covered
+Active transaction, not overdue	₱0	Covered
+Constructor receives null Clock	Reject with NullPointerException	Covered
+Your use of Clock.fixed() is particularly good. It makes tests deterministic instead of depending on the actual date when the tests run.
+2. One additional scenario to test
+There's one useful boundary condition missing:
+
+What happens when an active transaction is exactly on its due date?
+
+You already tested an active transaction that is not yet overdue and one that is five days overdue. But we haven't tested the exact transition point.
+
+Consider:
+- Due date: January 10, 2026.
+- Current date: January 10, 2026.
+- Transaction: Still active.
+Expected late fee: ₱0.00
+Your exercise
+Create a test named:
+activeTransactionOnDueDateHasNoFee()
+
+
+Use the existing helpers:
+- calculatorAt(...)
+- transactionDueOn(...)
+Then assert that the calculated fee is 0.0, with the same delta you used in your other tests.
+
+Why does this matter?
+
+It verifies that the due date itself is not counted as an overdue day. The first late-fee day should be January 11.
+
+Send me your implementation for review before we move on.
