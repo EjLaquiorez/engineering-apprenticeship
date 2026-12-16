@@ -87,6 +87,22 @@ class BorrowingServiceTest {
     }
 
     @Test
+    void returnItem_shouldAllowInactiveMemberToReturnItem() {
+        Member member = new Member(1, "John");
+        LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+        BorrowingService borrowingService = new BorrowingService();
+
+        BorrowingTransaction transaction = borrowingService.borrowItem(member, item);
+        member.deactivate();
+
+        borrowingService.returnItem(transaction);
+
+        assertFalse(transaction.isActive());
+        assertEquals(ItemStatus.AVAILABLE, item.getStatus());
+        assertNotNull(transaction.getReturnDate());
+    }
+
+    @Test
     void returnItem_shouldRejectAlreadyCompletedTransaction() {
         Member member = new Member(1, "John");
         LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
