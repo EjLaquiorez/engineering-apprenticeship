@@ -12648,3 +12648,38 @@ Consider this scenario:
 Think about the difference between borrowing and returning. What would happen to the library if inactive members were prevented from returning borrowed items?
 
 Answer in your own words first. We'll use your reasoning to decide whether another test is necessary.
+
+Exactly right! Your reasoning is sound.
+
+**Borrowing and returning have different business rules.**
+
+- **Borrowing:** Requires an active membership because the library is granting access to its resources.
+- **Returning:** Should be allowed regardless of membership status because the library must recover its borrowed property.
+
+If we prevented inactive members from returning books, the library could end up with overdue items that members are unable to return.
+
+## **Next exercise: Test this business rule**
+
+Let's add a seventh test to `BorrowingServiceTest`.
+
+Name it:
+
+```
+returnItem_shouldAllowInactiveMemberToReturnItem()
+```
+
+Follow this sequence:
+
+1. Create an active member.
+2. Create an available library item.
+3. Borrow the item through `BorrowingService`.
+4. Deactivate the member.
+5. Return the item through `BorrowingService`.
+6. Verify:
+   - The transaction is no longer active.
+   - The item's status is `ItemStatus.AVAILABLE`.
+   - The transaction has a non-null return date.
+
+**Important design observation:** We should not add an active-member check to `returnItem()`. Membership status should not prevent the return of library property.
+
+Write the test yourself and send it for review.
