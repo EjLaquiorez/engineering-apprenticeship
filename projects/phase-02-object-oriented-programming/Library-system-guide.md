@@ -12828,3 +12828,30 @@ gradle test
 ```
 
 Send me the output. We'll verify the complete test suite before continuing the audit.
+
+Build successful
+
+Your complete test suite passed, including the new active-transaction due-date boundary test.
+
+The configuration-cache message is only a performance suggestion, not an error.
+
+### **Updated testing progress**
+
+| Test class               | Tests  |
+| ------------------------ | ------ |
+| MemberTest               | 6      |
+| LibraryItemTest          | 9      |
+| BorrowingTransactionTest | 6      |
+| BorrowingServiceTest     | 7      |
+| LateFeeCalculatorTest    | 7      |
+| **Total**                | **35** |
+
+### **Next: Testing audit checkpoint**
+
+We've now reviewed the tests for all five classes.
+
+Before adding more tests, let's examine the remaining risk in `BorrowingService`: **what happens if an item is returned directly through&#x20;**`LibraryItem.returnItem()`**&#x20;instead of through&#x20;**`BorrowingService.returnItem()`**?**
+
+This is the consistency issue we identified earlier.
+
+Would you like to investigate that next, one step at a time?
