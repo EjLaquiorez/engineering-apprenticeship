@@ -12793,3 +12793,38 @@ Why does this matter?
 It verifies that the due date itself is not counted as an overdue day. The first late-fee day should be January 11.
 
 Send me your implementation for review before we move on.
+
+Your new test is **correct**.
+
+```
+@Test
+void activeTransactionOnDueDateHasNoFee() {
+    LateFeeCalculator calculator = calculatorAt(LocalDate.of(2026, 1, 10));
+    BorrowingTransaction transaction = transactionDueOn(LocalDate.of(2026, 1, 10));
+
+    assertEquals(0.0, calculator.calculateLateFee(transaction), 0.001);
+}
+```
+
+### **Why this test matters**
+
+It verifies the exact boundary between on-time and overdue:
+
+| Current date | Due date | Expected fee |
+| ------------ | -------- | ------------ |
+| Jan 9        | Jan 10   | ₱0           |
+| Jan 10       | Jan 10   | ₱0           |
+| Jan 11       | Jan 10   | ₱5           |
+| Jan 15       | Jan 10   | ₱25          |
+
+Your test confirms that the due date itself is not counted as an overdue day.
+
+### **Next task**
+
+Run this command from your Library Management System project root:
+
+```
+gradle test
+```
+
+Send me the output. We'll verify the complete test suite before continuing the audit.
