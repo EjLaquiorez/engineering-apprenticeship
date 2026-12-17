@@ -52,6 +52,14 @@ class LateFeeCalculatorTest {
 	}
 
 	@Test
+	void activeTransactionOnDueDateHasNoFee() {
+		LateFeeCalculator calculator = calculatorAt(LocalDate.of(2026, 1, 10));
+		BorrowingTransaction transaction = transactionDueOn(LocalDate.of(2026, 1, 10));
+
+		assertEquals(0.0, calculator.calculateLateFee(transaction), 0.001);
+	}
+
+	@Test
 	void activeTransactionNotYetOverdueHasNoFee() {
 		LateFeeCalculator calculator = calculatorAt(LocalDate.of(2026, 1, 15));
 		BorrowingTransaction transaction = transactionDueOn(LocalDate.of(2026, 1, 20));
