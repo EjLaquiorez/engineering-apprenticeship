@@ -12899,3 +12899,30 @@ Before we discuss solutions, answer this:
 Think about what could happen if another member tries to borrow that same book while the original transaction is still active.
 
 Explain it in your own words.
+
+Correct. You've identified the core problem: **the system can lose track of who is responsible for a borrowed item.**
+
+Your explanation identifies three consequences:
+
+1. **Conflicting state:** The item says `AVAILABLE`, but its transaction says it is still borrowed.
+2. **Duplicate active transactions:** Another member could borrow the same physical item.
+3. **Incorrect business records:** Overdue calculations and responsibility tracking become unreliable.
+
+### **Step 2: Identify the design responsibility**
+
+Let's look at the two methods:
+
+- `LibraryItem.returnItem()` changes the item's status.
+- `BorrowingTransaction.recordReturn()` records when the borrowing period ends.
+
+Both methods modify different parts of what should represent one business operation: returning an item.
+
+**Question:** Which class should be responsible for coordinating the complete return operation?
+
+A. `LibraryItem`
+
+B. `BorrowingTransaction`
+
+C. `BorrowingService`
+
+Choose one and explain why.
