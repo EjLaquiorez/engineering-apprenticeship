@@ -12855,3 +12855,47 @@ Before adding more tests, let's examine the remaining risk in `BorrowingService`
 This is the consistency issue we identified earlier.
 
 Would you like to investigate that next, one step at a time?
+
+Let's investigate the consistency issue without changing your implementation yet.
+
+### **Step 1: Understand the scenario**
+
+Suppose a member borrows a book.
+
+Initially:
+
+| Object                 | State    |
+| ---------------------- | -------- |
+| `BorrowingTransaction` | Active   |
+| `LibraryItem`          | BORROWED |
+
+Now imagine someone calls:
+
+```
+item.returnItem();
+```
+
+directly, instead of using:
+
+```
+borrowingService.returnItem(transaction);
+```
+
+The item becomes `AVAILABLE`, but the transaction remains active because `recordReturn()` was never called.
+
+We now have inconsistent states:
+
+| Object                 | State     |
+| ---------------------- | --------- |
+| `BorrowingTransaction` | Active    |
+| `LibraryItem`          | AVAILABLE |
+
+### **Your task**
+
+Before we discuss solutions, answer this:
+
+**Why is this inconsistent state a problem for the Library Management System?**
+
+Think about what could happen if another member tries to borrow that same book while the original transaction is still active.
+
+Explain it in your own words.
