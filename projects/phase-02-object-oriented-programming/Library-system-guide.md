@@ -12942,3 +12942,73 @@ Think of the service as the coordinator: it ensures both objects are updated as 
 Why shouldn't `BorrowingTransaction` directly change the status of its associated `LibraryItem`?
 
 Consider the Single Responsibility Principle and the relationship between these two classes.
+
+Because `BorrowingTransaction` and `LibraryItem` have different responsibilities.
+
+Let's break it down.
+
+### **1. What does&#x20;**`BorrowingTransaction`**&#x20;know?**
+
+It records the details of a borrowing operation:
+
+- Who borrowed the item.
+- Which item was borrowed.
+- When it was borrowed.
+- When it is due.
+- When it was returned.
+
+Its responsibility is to maintain the borrowing record.
+
+### **2. What does&#x20;**`LibraryItem`**&#x20;know?**
+
+It manages the item's own state:
+
+- Is it available?
+- Is it borrowed?
+- Is it retired?
+- Can it be borrowed or returned?
+
+Its responsibility is to maintain the item's lifecycle.
+
+### **3. Why shouldn't the transaction control the item?**
+
+Imagine adding this method to `BorrowingTransaction`:
+
+```
+public void recordReturn(LocalDate returnDate) {
+    this.returnDate = returnDate;
+    this.libraryItem.returnItem();
+}
+```
+
+Now `BorrowingTransaction` does two things:
+
+1. Updates its own return record.
+2. Changes another object's state.
+
+This creates tighter coupling between the two classes. The transaction now needs to know how to coordinate the item's lifecycle.
+
+Instead, `BorrowingService` should coordinate both operations:
+
+```
+BorrowingService
+       |
+       |-- records the return
+       |
+       |-- makes the item available
+       |
+       v
+Operation completed
+```
+
+This keeps each class focused on its responsibility.
+
+### **Important distinction**
+
+The Single Responsibility Principle doesn't mean a class can only have one method or modify one field. It means a class should have one cohesive responsibility.
+
+### **Your next question**
+
+If `BorrowingService` coordinates the return, should we make `LibraryItem.returnItem()` private so that other classes cannot bypass the service?
+
+What do you think, and why?
