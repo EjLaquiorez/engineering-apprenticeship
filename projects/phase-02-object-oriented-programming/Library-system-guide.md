@@ -12926,3 +12926,19 @@ B. `BorrowingTransaction`
 C. `BorrowingService`
 
 Choose one and explain why.
+
+The correct answer is **C.&#x20;**`BorrowingService`, not B.
+
+Here's why:
+
+- `LibraryItem` is responsible for its own state, such as `AVAILABLE` and `BORROWED`.
+- `BorrowingTransaction` is responsible for recording borrowing details, including the return date.
+- `BorrowingService` coordinates the complete borrowing and returning operations.
+
+Think of the service as the coordinator: it ensures both objects are updated as part of one business operation.
+
+### **Let's check your understanding**
+
+Why shouldn't `BorrowingTransaction` directly change the status of its associated `LibraryItem`?
+
+Consider the Single Responsibility Principle and the relationship between these two classes.
