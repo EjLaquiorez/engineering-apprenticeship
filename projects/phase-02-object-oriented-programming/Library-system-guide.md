@@ -13012,3 +13012,42 @@ The Single Responsibility Principle doesn't mean a class can only have one metho
 If `BorrowingService` coordinates the return, should we make `LibraryItem.returnItem()` private so that other classes cannot bypass the service?
 
 What do you think, and why?
+
+Your reasoning is sound, and there's an important distinction here: **encapsulation is about protecting valid state, not simply restricting access.**
+
+You're also correct that making `returnItem()` private would prevent `BorrowingService` from calling it.
+
+I agree with your assessment:
+
+- `LibraryItem.returnItem()` should enforce the item's state transition.
+- `BorrowingTransaction.recordReturn()` should enforce the transaction's return rules.
+- `BorrowingService` should coordinate the complete operation.
+
+One qualification: package-private access only works as an access boundary if the classes that need to call the method are organized appropriately. Java packages are not a general-purpose friendship mechanism.
+
+### **Step 3: Protect the complete return operation**
+
+There's still one important problem in our current implementation:
+
+```
+transaction.recordReturn(LocalDate.now());
+transaction.getLibraryItem().returnItem();
+```
+
+Suppose the item has already been returned directly through `LibraryItem.returnItem()`.
+
+The first statement succeeds, but the second throws an exception because the item is already `AVAILABLE`.
+
+The result is a partially completed operation:
+
+- Transaction: completed.
+- Item: available.
+- Service: reports failure.
+
+This is a consistency problem even though both domain methods individually validate their state.
+
+**Your next task:**
+
+Before changing either object, what should `BorrowingService.returnItem()` check to ensure the return operation can proceed?
+
+Think about the two conditions that must be true before the service starts modifying state.
