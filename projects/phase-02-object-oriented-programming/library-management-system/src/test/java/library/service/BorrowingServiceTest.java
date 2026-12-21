@@ -116,4 +116,21 @@ class BorrowingServiceTest {
         });
     }
 
+    @Test
+    void returnItem_shouldRejectItemAlreadyReturnedDirectly() {
+        Member member = new Member(1, "John");
+        LibraryItem item = new LibraryItem("B001", "Clean Code", ItemType.BOOK);
+        BorrowingService borrowingService = new BorrowingService();
+        BorrowingTransaction transaction = borrowingService.borrowItem(member, item);
+        item.returnItem();
+
+        assertThrows(IllegalStateException.class, () -> {
+            borrowingService.returnItem(transaction);
+        });
+
+        assertTrue(transaction.isActive());
+        assertNull(transaction.getReturnDate());
+        assertEquals(ItemStatus.AVAILABLE, item.getStatus());
+    }
+
 }
