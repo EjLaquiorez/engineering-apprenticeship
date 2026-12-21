@@ -13051,3 +13051,33 @@ This is a consistency problem even though both domain methods individually valid
 Before changing either object, what should `BorrowingService.returnItem()` check to ensure the return operation can proceed?
 
 Think about the two conditions that must be true before the service starts modifying state.
+
+Let's work through it.
+
+Before changing either object, `BorrowingService.returnItem()` should validate **two conditions**:
+
+1. The borrowing transaction must still be active.
+   - Otherwise, someone is attempting to return an already completed transaction.
+2. The associated library item must still have `BORROWED` status.
+   - Otherwise, the item may already have been returned or its state may be inconsistent.
+
+You already check the first condition:
+
+```
+if (!transaction.isActive()) {
+    throw new IllegalStateException("This transaction has already been completed.");
+}
+```
+
+### **Your task**
+
+Add the second validation immediately after the existing transaction validation.
+
+Use:
+
+- `transaction.getLibraryItem().getStatus()`
+- `ItemStatus.BORROWED`
+
+If the item isn't borrowed, throw an `IllegalStateException`.
+
+**Don't change the two state-modifying statements yet.** Send me your updated `returnItem()` method, and we'll review it before proceeding.
