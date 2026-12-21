@@ -13081,3 +13081,29 @@ Use:
 If the item isn't borrowed, throw an `IllegalStateException`.
 
 **Don't change the two state-modifying statements yet.** Send me your updated `returnItem()` method, and we'll review it before proceeding.
+
+Before we proceed, let's complete the current step rather than skip the validation.
+
+Open `BorrowingService.java` and locate:
+
+```
+public void returnItem(BorrowingTransaction transaction)
+```
+
+Add a check after the existing active-transaction validation.
+
+The condition should verify that:
+
+```
+transaction.getLibraryItem().getStatus()
+```
+
+is equal to:
+
+```
+ItemStatus.BORROWED
+```
+
+If it isn't, throw `IllegalStateException`.
+
+**Send me your updated method.** I'll review it before we discuss how to prevent partial state changes.
