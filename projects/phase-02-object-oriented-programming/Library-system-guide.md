@@ -13107,3 +13107,58 @@ ItemStatus.BORROWED
 If it isn't, throw `IllegalStateException`.
 
 **Send me your updated method.** I'll review it before we discuss how to prevent partial state changes.
+
+Your implementation is correct. Both validations are in the right place, before either object is modified.
+
+### **Review**
+
+```
+if (!transaction.isActive()) {
+    throw new IllegalStateException("This transaction has already been completed.");
+}
+
+if (transaction.getLibraryItem().getStatus() != ItemStatus.BORROWED) {
+    throw new IllegalStateException("Item is not currently borrowed.");
+}
+```
+
+These checks protect two invariants:
+
+| Validation            | Protects                                                        |
+| --------------------- | --------------------------------------------------------------- |
+| Transaction is active | Prevents duplicate returns                                      |
+| Item is BORROWED      | Prevents returning an item that is already available or retired |
+
+### **But there's another design consideration**
+
+Your current implementation still has this sequence:
+
+```
+transaction.recordReturn(LocalDate.now());
+transaction.getLibraryItem().returnItem();
+```
+
+The validations reduce the risk of failure, but they don't guarantee that both state changes will always succeed. For example, another operation could change the item between validation and modification in a concurrent application.
+
+We won't introduce concurrency handling yet.
+
+### **Next task: Add a regression test**
+
+Let's verify the inconsistency scenario we originally identified.
+
+In `BorrowingServiceTest`, write a test named:
+
+`returnItem_shouldRejectItemAlreadyReturnedDirectly`
+
+The test should:
+
+1. Create a member and library item.
+2. Borrow the item through `BorrowingService`.
+3. Return the item directly through `LibraryItem.returnItem()`.
+4. Attempt to return the transaction through `BorrowingService`.
+5. Expect `IllegalStateException`.
+6. Verify that the transaction remains active.
+
+**Important:** Also verify that the item remains `AVAILABLE`.
+
+Write the test yourself and send it for review.
