@@ -13162,3 +13162,41 @@ The test should:
 **Important:** Also verify that the item remains `AVAILABLE`.
 
 Write the test yourself and send it for review.
+
+Your new regression test is **correct and complete**.
+
+### **Review:&#x20;**`returnItem_shouldRejectItemAlreadyReturnedDirectly()`
+
+You covered all the important steps:
+
+1. Created a member and item.
+2. Borrowed the item through `BorrowingService`.
+3. Returned the item directly through `LibraryItem.returnItem()`.
+4. Attempted to return the transaction through the service.
+5. Verified that the service rejected the operation.
+
+Your assertions are particularly important:
+
+```
+assertTrue(transaction.isActive());
+assertNull(transaction.getReturnDate());
+assertEquals(ItemStatus.AVAILABLE, item.getStatus());
+```
+
+They verify that the service's validation prevents the transaction from being modified when the item is already available.
+
+### **Current testing coverage**
+
+You now have **8 tests in&#x20;**`BorrowingServiceTest`, including the new regression test.
+
+### **Next step**
+
+Run:
+
+```
+gradle test
+```
+
+Send me the output.
+
+After that, we'll examine a deeper design question: whether allowing callers to return an item directly is compatible with the consistency rules of our library system.
