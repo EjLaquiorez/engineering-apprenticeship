@@ -13200,3 +13200,42 @@ gradle test
 Send me the output.
 
 After that, we'll examine a deeper design question: whether allowing callers to return an item directly is compatible with the consistency rules of our library system.
+
+Build successful
+
+All tests passed, including the new regression test.
+
+Your updated test count is **36 tests across five test classes**.
+
+### **Next: A deeper design decision**
+
+We've confirmed that `BorrowingService` rejects a return when the item has already been returned directly.
+
+However, our design still permits this:
+
+```
+item.returnItem();
+```
+
+That means any caller with access to the item can bypass the service's coordination.
+
+Let's consider two possible designs:
+
+**Design A — Keep&#x20;**`returnItem()`**&#x20;public**
+
+- `LibraryItem` protects its own state.
+- Other classes can invoke its state transitions.
+- `BorrowingService` validates consistency when coordinating operations.
+- Direct calls can still create inconsistent transaction records.
+
+**Design B — Restrict&#x20;**`returnItem()`**&#x20;access**
+
+- Only appropriately authorized code can perform the transition.
+- Callers are encouraged to use the service.
+- The service becomes the intended entry point for the complete return operation.
+
+**My question:**
+
+For our Library Management System, which design would you choose, A or B?
+
+Consider that returning an item is a business operation involving both the item and its borrowing transaction. Explain your reasoning.
