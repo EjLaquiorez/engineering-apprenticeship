@@ -13239,3 +13239,63 @@ Let's consider two possible designs:
 For our Library Management System, which design would you choose, A or B?
 
 Consider that returning an item is a business operation involving both the item and its borrowing transaction. Explain your reasoning.
+
+I would choose **Design B: Restrict direct access to&#x20;**`LibraryItem.returnItem()`, while keeping `LibraryItem` responsible for validating its own state transitions.
+
+Here's my reasoning.
+
+### **1. Returning an item is a complete business operation**
+
+Returning a book involves two coordinated changes:
+
+- The `BorrowingTransaction` must record the return date.
+- The `LibraryItem` must transition from `BORROWED` to `AVAILABLE`.
+
+Neither change alone represents a properly completed return.
+
+### **2. BorrowingService should coordinate the operation**
+
+`BorrowingService` is the appropriate place to coordinate both objects because it owns the borrowing and returning workflows.
+
+The intended flow is:
+
+**BorrowingService.returnItem(transaction)**
+
+**1. Validate**
+
+Transaction is active and item is BORROWED.
+
+**2. Update transaction**
+
+Record the return date.
+
+**3. Update item**
+
+Change status to AVAILABLE.
+
+Return completed
+
+### **3. Encapsulation helps protect business rules**
+
+If `returnItem()` remains publicly accessible, other classes can bypass the coordinated workflow.
+
+Restricting access makes it harder for callers to accidentally create inconsistent states.
+
+However, there's an important Java detail:
+
+If `BorrowingService` and `LibraryItem` are in different packages, package-private access won't work. Your current project places them in:
+
+- `library.model`
+- `library.service`
+
+Therefore, we'd need to consider a different access design rather than simply removing `public`.
+
+### **4. One additional consideration**
+
+Restricting access does not automatically guarantee atomicity.
+
+If updating the transaction succeeds but updating the item fails, we can still have a partial operation. We should eventually design the operation so validation and state changes are coordinated safely.
+
+**My conclusion:** Design B is the better direction for this project because it protects the integrity of borrowing records and makes `BorrowingService` the entry point for borrowing workflows.
+
+I would keep this as a design decision for now and examine the Java access-control options before changing your code.
