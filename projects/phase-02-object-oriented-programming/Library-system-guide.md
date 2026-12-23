@@ -13411,3 +13411,10 @@ However, we can establish a clear architectural rule:
 - Domain objects enforce their own invariants.
 - Direct state transitions should not be used to bypass application workflows.
 In a larger system, we could introduce stronger architectural boundaries or redesign the domain model.
+
+Our next step
+I recommend keeping the existing access modifiers unchanged for now.
+
+Instead, let's investigate a more important issue: how to prevent a partially completed return operation if one state change succeeds and the next fails.
+
+This is the next design problem worth solving before adding more functionality.
