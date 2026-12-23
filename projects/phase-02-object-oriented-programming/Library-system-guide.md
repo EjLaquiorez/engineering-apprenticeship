@@ -13299,3 +13299,74 @@ If updating the transaction succeeds but updating the item fails, we can still h
 **My conclusion:** Design B is the better direction for this project because it protects the integrity of borrowing records and makes `BorrowingService` the entry point for borrowing workflows.
 
 I would keep this as a design decision for now and examine the Java access-control options before changing your code.
+
+Let's proceed by examining the Java access-control options before modifying your implementation.
+
+## **Step 1: Understand the package boundary**
+
+Your current project has this structure:
+
+```
+library/
+├── model/
+│   ├── LibraryItem.java
+│   └── BorrowingTransaction.java
+│
+└── service/
+    └── BorrowingService.java
+```
+
+Java provides four access levels:
+
+| Modifier        | Same class | Same package | Subclass in another package | Other classes |
+| --------------- | ---------- | ------------ | --------------------------- | ------------- |
+| `private`       | Yes        | No           | No                          | No            |
+| package-private | Yes        | Yes          | No                          | No            |
+| `protected`     | Yes        | Yes          | Yes\*                       | No            |
+| `public`        | Yes        | Yes          | Yes                         | Yes           |
+
+*Protected access from another package has additional restrictions involving inheritance.*
+
+### **The problem**
+
+If you change:
+
+```
+public void returnItem()
+```
+
+to:
+
+```
+void returnItem()
+```
+
+the method becomes package-private.
+
+But `BorrowingService` is in `library.service`, while `LibraryItem` is in `library.model`.
+
+Consequently, `BorrowingService` can no longer call it.
+
+## **Step 2: Consider the design alternatives**
+
+There are two reasonable directions:
+
+**Option A — Move coordination into the model package**
+
+Keep the state-changing methods package-private and introduce a coordinator in `library.model`.
+
+**Option B — Keep the service package and use a public domain operation**
+
+Keep `LibraryItem.returnItem()` public, but establish `BorrowingService` as the intended application entry point. Accept that Java access modifiers alone cannot prevent other callers from bypassing it.
+
+Neither option is automatically perfect.
+
+## **Your task**
+
+Before choosing, consider this question:
+
+**Should&#x20;**`BorrowingService`**&#x20;be allowed to directly manipulate the internal state of&#x20;**`LibraryItem`**, or should&#x20;**`LibraryItem`**&#x20;expose only operations that represent valid changes to its own state?**
+
+I lean toward the second principle: an object should protect its own invariants, while the service coordinates the larger workflow.
+
+What do you think?
