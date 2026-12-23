@@ -13440,3 +13440,20 @@ Step 2: Understand the design principle
 We want to avoid modifying either object until we're confident that the operation can proceed.
 
 This is called validation before mutation.
+
+Your current implementation already does this:
+if (!transaction.isActive()) {
+    throw new IllegalStateException("This transaction has already been completed.");
+}
+
+if (transaction.getLibraryItem().getStatus() != ItemStatus.BORROWED) {
+    throw new IllegalStateException("Item is not currently borrowed.");
+}
+
+
+That's a good start.
+
+However, we should distinguish two things:
+- Validation: Checking whether an operation is allowed.
+- Atomicity: Ensuring that an operation either completes entirely or has no partial effect.
+Validation alone does not guarantee atomicity, especially with concurrent operations or unexpected failures.
