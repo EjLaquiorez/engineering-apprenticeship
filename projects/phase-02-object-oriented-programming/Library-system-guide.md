@@ -13418,3 +13418,14 @@ I recommend keeping the existing access modifiers unchanged for now.
 Instead, let's investigate a more important issue: how to prevent a partially completed return operation if one state change succeeds and the next fails.
 
 This is the next design problem worth solving before adding more functionality.
+
+Let's examine the next issue: partial state changes during a return operation.
+Step 1: Understand the problem
+Your current BorrowingService.returnItem() performs these operations:
+transaction.recordReturn(LocalDate.now());
+transaction.getLibraryItem().returnItem();
+
+
+Consider this hypothetical situation:
+1. The transaction successfully records its return date.
+2. The item fails to transition to AVAILABLE.
