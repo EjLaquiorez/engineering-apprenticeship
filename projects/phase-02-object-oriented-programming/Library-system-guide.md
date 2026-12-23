@@ -13370,3 +13370,16 @@ Before choosing, consider this question:
 I lean toward the second principle: an object should protect its own invariants, while the service coordinates the larger workflow.
 
 What do you think?
+
+For our Library Management System, I recommend Option B: Keep BorrowingService in the service package and let LibraryItem expose validated public operations.
+
+This is the better choice for your current project structure.
+Why I recommend Option B
+Your classes have distinct responsibilities:
+Class	Responsibility
+LibraryItem	Protect its own state and enforce valid transitions.
+BorrowingTransaction	Maintain borrowing and return records.
+BorrowingService	Coordinate borrowing and returning operations.
+This follows an important object-oriented principle:
+
+An object should control its own state, while a service coordinates operations involving multiple objects.
