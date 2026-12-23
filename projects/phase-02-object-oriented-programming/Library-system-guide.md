@@ -13457,3 +13457,21 @@ However, we should distinguish two things:
 - Validation: Checking whether an operation is allowed.
 - Atomicity: Ensuring that an operation either completes entirely or has no partial effect.
 Validation alone does not guarantee atomicity, especially with concurrent operations or unexpected failures.
+
+Step 3: Your design exercise
+Before we discuss implementation, consider this question:
+
+Suppose we introduce a method in BorrowingTransaction that validates whether a return date is acceptable without actually recording it.
+
+For example:
+validateReturnDate(LocalDate returnDate);
+
+
+Then the service could:
+1. Validate the transaction.
+2. Validate the item.
+3. Validate the return date.
+4. Perform the state changes.
+Would this improve the design? Why or why not?
+
+Think about whether separating validation from mutation makes the return operation safer and easier to reason about.
