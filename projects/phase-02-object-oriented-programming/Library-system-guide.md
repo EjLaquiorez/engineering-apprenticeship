@@ -13383,3 +13383,31 @@ BorrowingService	Coordinate borrowing and returning operations.
 This follows an important object-oriented principle:
 
 An object should control its own state, while a service coordinates operations involving multiple objects.
+
+What the design looks like
+Keep this method public:
+public void returnItem() {
+    if (status != ItemStatus.BORROWED) {
+        throw new IllegalStateException("Item is not currently borrowed.");
+    }
+
+    status = ItemStatus.AVAILABLE;
+}
+
+
+And let BorrowingService coordinate the operation:
+public void returnItem(BorrowingTransaction transaction) {
+    // Validate transaction and item.
+
+    // Coordinate the return.
+}
+
+
+What about the direct-call problem?
+This design does not completely prevent someone from calling LibraryItem.returnItem() directly.
+
+However, we can establish a clear architectural rule:
+- Application workflows must use BorrowingService.
+- Domain objects enforce their own invariants.
+- Direct state transitions should not be used to bypass application workflows.
+In a larger system, we could introduce stronger architectural boundaries or redesign the domain model.
