@@ -13429,3 +13429,14 @@ transaction.getLibraryItem().returnItem();
 Consider this hypothetical situation:
 1. The transaction successfully records its return date.
 2. The item fails to transition to AVAILABLE.
+
+
+The resulting state would be:
+Object	State
+BorrowingTransaction	Completed
+LibraryItem	BORROWED
+The system now has another inconsistency.
+Step 2: Understand the design principle
+We want to avoid modifying either object until we're confident that the operation can proceed.
+
+This is called validation before mutation.
