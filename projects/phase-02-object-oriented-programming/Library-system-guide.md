@@ -13530,3 +13530,16 @@ Record return date and release item.
 This reduces the chance of partial updates caused by predictable validation failures.
 
 It still does not guarantee true atomicity under concurrency or unexpected runtime failures. We can address that separately if needed.
+
+Your task
+Let's implement this gradually.
+
+Open BorrowingTransaction.java.
+
+Add a method named:
+validateReturnDate(LocalDate returnDate)
+Move the existing return-date validation logic from recordReturn() into this new method.
+
+Do not change recordReturn() yet.
+
+Send me your updated BorrowingTransaction.java, and I'll review it before we continue.
