@@ -13499,3 +13499,34 @@ public void validateReturnDate(LocalDate returnDate) {
         throw new IllegalArgumentException("Return date cannot be before borrow date.");
     }
 }
+
+Then recordReturn() can reuse that validation:
+public void recordReturn(LocalDate returnDate) {
+    validateReturnDate(returnDate);
+    this.returnDate = returnDate;
+}
+
+
+This gives us a useful distinction:
+Method	Responsibility
+validateReturnDate()	Check whether the return is valid.
+recordReturn()	Validate and update the transaction.
+Step 5: Why this helps
+The service can validate both objects before changing either one:
+BorrowingService
+1. Validate transaction
+
+Is it active? Is the date valid?
+
+2. Validate item
+
+Is its status BORROWED?
+
+3. Perform mutations
+
+Record return date and release item.
+
+
+This reduces the chance of partial updates caused by predictable validation failures.
+
+It still does not guarantee true atomicity under concurrency or unexpected runtime failures. We can address that separately if needed.
