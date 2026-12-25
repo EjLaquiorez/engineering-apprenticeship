@@ -13475,3 +13475,27 @@ Then the service could:
 Would this improve the design? Why or why not?
 
 Think about whether separating validation from mutation makes the return operation safer and easier to reason about.
+
+Let's proceed. I'll explain the design decision first, then give you one implementation task.
+Step 4: Separate validation from mutation
+Yes, introducing validateReturnDate() can improve the design.
+
+Currently, BorrowingTransaction.recordReturn() performs two responsibilities:
+1. Checks whether the return date is valid.
+2. Changes the transaction's state by recording the date.
+We can separate those responsibilities.
+
+In BorrowingTransaction:
+public void validateReturnDate(LocalDate returnDate) {
+    if (returnDate == null) {
+        throw new IllegalArgumentException("Return date cannot be null.");
+    }
+
+    if (!isActive()) {
+        throw new IllegalStateException("Transaction has already been completed.");
+    }
+
+    if (returnDate.isBefore(borrowDate)) {
+        throw new IllegalArgumentException("Return date cannot be before borrow date.");
+    }
+}
