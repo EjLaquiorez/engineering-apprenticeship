@@ -13563,3 +13563,10 @@ validateReturnDate(returnDate);
 
 Then retain the assignment that updates the transaction:
 this.returnDate = returnDate;
+
+The resulting responsibility should be:
+- validateReturnDate() checks the rules.
+- recordReturn() validates and records the return.
+Make that small change and send me the updated method.
+
+We won't modify BorrowingService until this is complete.
