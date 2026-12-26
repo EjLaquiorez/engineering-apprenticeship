@@ -56,15 +56,7 @@ public class BorrowingTransaction {
 	}
 
 	public void recordReturn(LocalDate returnDate) {
-		if (returnDate == null) {
-			throw new IllegalArgumentException("Return date cannot be null.");
-		}
-		if (this.returnDate != null) {
-			throw new IllegalStateException("This transaction has already been completed.");
-		}
-		if (returnDate.isBefore(borrowDate)) {
-			throw new IllegalArgumentException("Return date cannot be before the borrowing date.");
-		}
+		validateReturnDate(returnDate);
 		this.returnDate = returnDate;
 	}
 
