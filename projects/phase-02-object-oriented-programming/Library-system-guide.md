@@ -13543,3 +13543,15 @@ Move the existing return-date validation logic from recordReturn() into this new
 Do not change recordReturn() yet.
 
 Send me your updated BorrowingTransaction.java, and I'll review it before we continue.
+
+Your new validateReturnDate() method is correct. All three validation rules have been transferred accurately.
+
+However, there's one small improvement we should make before continuing.
+Step 1 review: Avoid duplicated validation logic
+Currently, both methods contain essentially the same checks:
+- Return date cannot be null.
+- Transaction must still be active.
+- Return date cannot precede the borrowing date.
+If we maintain these checks in two places, a future change could update one method but accidentally leave the other unchanged.
+
+We can avoid that duplication by having recordReturn() reuse validateReturnDate().
