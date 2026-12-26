@@ -13555,3 +13555,11 @@ Currently, both methods contain essentially the same checks:
 If we maintain these checks in two places, a future change could update one method but accidentally leave the other unchanged.
 
 We can avoid that duplication by having recordReturn() reuse validateReturnDate().
+
+Your next task
+Replace the validation statements inside recordReturn() with a call to:
+validateReturnDate(returnDate);
+
+
+Then retain the assignment that updates the transaction:
+this.returnDate = returnDate;
