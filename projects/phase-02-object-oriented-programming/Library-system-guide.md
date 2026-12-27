@@ -13616,3 +13616,16 @@ Usually they'll return the same date, but it's better to capture the date once a
 Your next task
 At the beginning of the return operation, create a local variable:
 LocalDate returnDate = LocalDate.now();
+
+Then pass returnDate to both methods.
+
+Your intended sequence should be:
+1. Capture the return date.
+2. Validate that the transaction is active.
+3. Validate that the item is borrowed.
+4. Validate the return date.
+5. Record the return.
+6. Return the item.
+Make that change and send me the updated method.
+
+One important note: This improves consistency of the date used, but we haven't yet guaranteed atomicity of the two state changes. That's the next design question.
