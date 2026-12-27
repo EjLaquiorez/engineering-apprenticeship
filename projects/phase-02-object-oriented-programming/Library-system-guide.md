@@ -13609,3 +13609,10 @@ Currently:
 
 transaction.validateReturnDate(LocalDate.now());
 transaction.recordReturn(LocalDate.now());
+
+Both calls independently obtain the current date.
+
+Usually they'll return the same date, but it's better to capture the date once and reuse it. This ensures both operations use exactly the same value.
+Your next task
+At the beginning of the return operation, create a local variable:
+LocalDate returnDate = LocalDate.now();
