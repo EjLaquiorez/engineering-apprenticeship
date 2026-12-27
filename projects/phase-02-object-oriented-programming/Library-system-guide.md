@@ -13583,3 +13583,18 @@ public void recordReturn(LocalDate returnDate) {
 }
 
 This gives us one authoritative place for return-date validation.
+
+Next step: Update BorrowingService
+Now we want BorrowingService to validate the return date before modifying either object.
+
+Open BorrowingService.java and locate returnItem().
+
+Add this call after the existing transaction and item status checks:
+transaction.validateReturnDate(LocalDate.now());
+
+
+Do not remove or rearrange the existing state-changing statements yet.
+
+Your task: Make that one change and send me the updated returnItem() method.
+
+We'll review the sequence before changing anything else.
