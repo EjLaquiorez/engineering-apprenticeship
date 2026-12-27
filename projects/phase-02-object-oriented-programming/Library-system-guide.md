@@ -13570,3 +13570,16 @@ The resulting responsibility should be:
 Make that small change and send me the updated method.
 
 We won't modify BorrowingService until this is complete.
+
+
+Correct. Your refactoring is clean and the duplicated validation logic is gone.
+
+What improved?
+Previously, recordReturn() maintained its own validation rules. Now it delegates that responsibility:
+
+public void recordReturn(LocalDate returnDate) {
+    validateReturnDate(returnDate);
+    this.returnDate = returnDate;
+}
+
+This gives us one authoritative place for return-date validation.
