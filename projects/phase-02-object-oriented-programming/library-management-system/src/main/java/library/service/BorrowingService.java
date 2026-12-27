@@ -33,6 +33,7 @@ public class BorrowingService {
         if (transaction.getLibraryItem().getStatus() != ItemStatus.BORROWED) {
             throw new IllegalStateException("Item is not currently borrowed.");
         }
+        transaction.validateReturnDate(LocalDate.now());
         transaction.recordReturn(LocalDate.now());
         transaction.getLibraryItem().returnItem();
     }
