@@ -13598,3 +13598,14 @@ Do not remove or rearrange the existing state-changing statements yet.
 Your task: Make that one change and send me the updated returnItem() method.
 
 We'll review the sequence before changing anything else.
+
+
+Your implementation is structurally correct. You've added the validation before the state changes.
+
+However, I noticed one small improvement worth making.
+
+Issue: Calling LocalDate.now() twice
+Currently:
+
+transaction.validateReturnDate(LocalDate.now());
+transaction.recordReturn(LocalDate.now());
