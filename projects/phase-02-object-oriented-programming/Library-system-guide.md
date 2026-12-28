@@ -13629,3 +13629,13 @@ Your intended sequence should be:
 Make that change and send me the updated method.
 
 One important note: This improves consistency of the date used, but we haven't yet guaranteed atomicity of the two state changes. That's the next design question.
+
+Good. Your updated method is correct, and both validation and recording now use the same returnDate.
+Current return workflow
+Step	Operation	Purpose
+1	Capture returnDate	Use one consistent date
+2	Check transaction	Reject completed transactions
+3	Check item status	Reject items not borrowed
+4	Validate return date	Protect transaction rules
+5	Record return	Complete transaction
+6	Return item	Make item available
