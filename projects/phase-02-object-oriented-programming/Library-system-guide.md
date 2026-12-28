@@ -13639,3 +13639,21 @@ Step	Operation	Purpose
 4	Validate return date	Protect transaction rules
 5	Record return	Complete transaction
 6	Return item	Make item available
+
+One important design issue remains
+Look at these final two statements:
+transaction.recordReturn(returnDate);
+transaction.getLibraryItem().returnItem();
+Even after validation, the second operation could theoretically fail.
+
+For example, if another operation changes the item's status between validation and mutation, the transaction could be completed while the item remains borrowed.
+
+This is a concurrency problem.
+
+However, our current application is a single-process, in-memory console application. We don't need to introduce complicated concurrency mechanisms prematurely.
+Next step: Verify the refactoring
+Run:
+gradle test
+We should confirm that all 36 tests still pass after introducing validateReturnDate() and changing the return workflow.
+
+After that, we'll decide whether additional protection is justified for the current project scope.
