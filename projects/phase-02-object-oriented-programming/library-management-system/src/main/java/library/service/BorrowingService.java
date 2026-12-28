@@ -27,14 +27,15 @@ public class BorrowingService {
     }
 
     public void returnItem(BorrowingTransaction transaction) {
+        LocalDate returnDate = LocalDate.now();
         if (!transaction.isActive()) {
             throw new IllegalStateException("This transaction has already been completed.");
         }
         if (transaction.getLibraryItem().getStatus() != ItemStatus.BORROWED) {
             throw new IllegalStateException("Item is not currently borrowed.");
         }
-        transaction.validateReturnDate(LocalDate.now());
-        transaction.recordReturn(LocalDate.now());
+        transaction.validateReturnDate(returnDate);
+        transaction.recordReturn(returnDate);
         transaction.getLibraryItem().returnItem();
     }
 }
