@@ -13673,3 +13673,13 @@ Your Library Management System currently has:
 Adding synchronization or transaction-management mechanisms now would introduce complexity without solving a current requirement.
 
 We should document the limitation rather than overengineer the solution.
+
+Updated design decisions
+Concern	Decision
+Item state transitions	Managed by LibraryItem
+Transaction records	Managed by BorrowingTransaction
+Borrowing and return workflows	Coordinated by BorrowingService
+Return-date validation	Separated from mutation
+Date consistency	One captured return date
+Concurrency protection	Deferred
+Test suite	36 tests passing
