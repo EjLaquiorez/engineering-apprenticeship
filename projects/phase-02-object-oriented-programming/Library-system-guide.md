@@ -13683,3 +13683,10 @@ Return-date validation	Separated from mutation
 Date consistency	One captured return date
 Concurrency protection	Deferred
 Test suite	36 tests passing
+
+Next: Review the return workflow
+Before moving on, I'd like you to answer one design question:
+
+Why does BorrowingService call validateReturnDate() and then recordReturn(), even though recordReturn() already calls validateReturnDate() internally?
+
+Think about the difference between validating an operation before any mutation and validating again when the transaction actually records the return.
