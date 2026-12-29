@@ -13663,3 +13663,9 @@ All 36 tests still pass after the refactoring.
 The new validateReturnDate() method works with the existing tests, and your return workflow remains functional.
 Design decision: Should we add concurrency protection?
 For this project, I recommend not adding it yet.
+
+Your Library Management System currently has:
+- A single-process console application.
+- In-memory data.
+- No database.
+- No concurrent users or background operations.
