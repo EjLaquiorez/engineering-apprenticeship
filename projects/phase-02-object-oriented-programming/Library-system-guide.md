@@ -13669,3 +13669,7 @@ Your Library Management System currently has:
 - In-memory data.
 - No database.
 - No concurrent users or background operations.
+
+Adding synchronization or transaction-management mechanisms now would introduce complexity without solving a current requirement.
+
+We should document the limitation rather than overengineer the solution.
