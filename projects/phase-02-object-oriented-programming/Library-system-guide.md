@@ -13657,3 +13657,9 @@ gradle test
 We should confirm that all 36 tests still pass after introducing validateReturnDate() and changing the return workflow.
 
 After that, we'll decide whether additional protection is justified for the current project scope.
+
+All 36 tests still pass after the refactoring.
+
+The new validateReturnDate() method works with the existing tests, and your return workflow remains functional.
+Design decision: Should we add concurrency protection?
+For this project, I recommend not adding it yet.
