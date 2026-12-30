@@ -13690,3 +13690,13 @@ Before moving on, I'd like you to answer one design question:
 Why does BorrowingService call validateReturnDate() and then recordReturn(), even though recordReturn() already calls validateReturnDate() internally?
 
 Think about the difference between validating an operation before any mutation and validating again when the transaction actually records the return.
+
+
+The reason is validation before mutation, but there's an important nuance.
+
+1. The first validation
+transaction.validateReturnDate(returnDate);
+
+This checks whether the return date is acceptable before either object is modified.
+
+If validation fails, the transaction and item remain unchanged.
