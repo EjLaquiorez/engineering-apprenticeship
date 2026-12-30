@@ -13713,3 +13713,17 @@ public void recordReturn(LocalDate returnDate) {
 
 
 This ensures BorrowingTransaction protects its own rules, even if another caller invokes recordReturn() directly.
+
+3. Is calling validation twice necessary?
+Not strictly in our current single-threaded application.
+
+The second validation is important because recordReturn() must be safe independently. The first validation is useful because the service wants to validate the operation before modifying either object.
+
+However, the two calls do not guarantee atomicity in a concurrent application.
+My recommendation
+Keep both calls for now.
+
+They serve different design purposes:
+- BorrowingService validates the complete workflow before mutation.
+- BorrowingTransaction protects its own invariants whenever its public mutation method is called.
+Key lesson: A service coordinates business operations, but domain objects should never depend on a service to protect their own validity.
