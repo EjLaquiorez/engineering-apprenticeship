@@ -13700,3 +13700,16 @@ transaction.validateReturnDate(returnDate);
 This checks whether the return date is acceptable before either object is modified.
 
 If validation fails, the transaction and item remain unchanged.
+
+2. The second validation
+transaction.recordReturn(returnDate);
+
+
+Inside this method, validation happens again:
+public void recordReturn(LocalDate returnDate) {
+    validateReturnDate(returnDate);
+    this.returnDate = returnDate;
+}
+
+
+This ensures BorrowingTransaction protects its own rules, even if another caller invokes recordReturn() directly.
