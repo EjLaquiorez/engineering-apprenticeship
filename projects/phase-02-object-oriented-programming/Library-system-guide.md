@@ -13731,3 +13731,5 @@ Key lesson: A service coordinates business operations, but domain objects should
 The short answer is: the first validation protects the overall workflow; the second protects the transaction itself.
 - BorrowingService.validateReturnDate() checks whether the return can proceed before any state changes.
 - BorrowingTransaction.recordReturn() validates again to ensure its own rules are respected, regardless of who calls it.
+
+The second validation is necessary for encapsulation. The first is useful for coordinating the workflow, although in our current single-threaded application it is technically redundant.
