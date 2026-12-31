@@ -13735,3 +13735,5 @@ The short answer is: the first validation protects the overall workflow; the sec
 The second validation is necessary for encapsulation. The first is useful for coordinating the workflow, although in our current single-threaded application it is technically redundant.
 
 One refinement to our earlier conclusion: keeping both is a reasonable design choice, but it does not make the operation atomic.
+
+We've completed this return-date validation refactoring. The next sensible step is to review the remaining design risks in BorrowingService, starting with transaction creation and ID management.
