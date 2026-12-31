@@ -13727,3 +13727,7 @@ They serve different design purposes:
 - BorrowingService validates the complete workflow before mutation.
 - BorrowingTransaction protects its own invariants whenever its public mutation method is called.
 Key lesson: A service coordinates business operations, but domain objects should never depend on a service to protect their own validity.
+
+The short answer is: the first validation protects the overall workflow; the second protects the transaction itself.
+- BorrowingService.validateReturnDate() checks whether the return can proceed before any state changes.
+- BorrowingTransaction.recordReturn() validates again to ensure its own rules are respected, regardless of who calls it.
