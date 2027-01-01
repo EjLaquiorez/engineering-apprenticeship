@@ -13770,3 +13770,19 @@ If both create a borrowing transaction, they can generate the same ID.
 Service	First transaction ID
 serviceA	1
 serviceB	1
+
+This creates duplicate transaction IDs.
+Step 2: Your design question
+For our current application, transaction IDs should uniquely identify borrowing transactions.
+
+Where should responsibility for generating unique transaction IDs belong?
+
+A. Inside each BorrowingTransaction object.
+
+B. Inside BorrowingService.
+
+C. In a separate ID-generation component.
+
+Choose one and explain your reasoning.
+
+We'll evaluate your answer before changing any code.
