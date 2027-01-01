@@ -13741,3 +13741,7 @@ We've completed this return-date validation refactoring. The next sensible step 
 Let's continue the Library Management System design audit.
 
 We've finished reviewing the return workflow. Now we'll examine transaction creation and ID management in BorrowingService.
+
+Step 1: Understand the current implementation
+Your service currently has:
+private int nextTransactionId = 1;k
