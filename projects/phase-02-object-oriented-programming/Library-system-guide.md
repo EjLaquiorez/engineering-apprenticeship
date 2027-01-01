@@ -13755,3 +13755,9 @@ T1
 T2
 T3
 T4
+
+However, there's a potential problem.
+Scenario: Two service instances
+Imagine creating two BorrowingService objects:
+BorrowingService serviceA = new BorrowingService();
+BorrowingService serviceB = new BorrowingService();
