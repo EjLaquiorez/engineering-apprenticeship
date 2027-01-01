@@ -13737,3 +13737,7 @@ The second validation is necessary for encapsulation. The first is useful for co
 One refinement to our earlier conclusion: keeping both is a reasonable design choice, but it does not make the operation atomic.
 
 We've completed this return-date validation refactoring. The next sensible step is to review the remaining design risks in BorrowingService, starting with transaction creation and ID management.
+
+Let's continue the Library Management System design audit.
+
+We've finished reviewing the return workflow. Now we'll examine transaction creation and ID management in BorrowingService.
