@@ -13744,4 +13744,14 @@ We've finished reviewing the return workflow. Now we'll examine transaction crea
 
 Step 1: Understand the current implementation
 Your service currently has:
-private int nextTransactionId = 1;k
+private int nextTransactionId = 1;
+
+And inside borrowItem():
+String transactionId = String.valueOf(nextTransactionId++);
+
+
+This generates IDs like:
+T1
+T2
+T3
+T4
