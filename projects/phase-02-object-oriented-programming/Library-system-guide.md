@@ -13761,3 +13761,12 @@ Scenario: Two service instances
 Imagine creating two BorrowingService objects:
 BorrowingService serviceA = new BorrowingService();
 BorrowingService serviceB = new BorrowingService();
+
+Both start with:
+nextTransactionId = 1
+
+
+If both create a borrowing transaction, they can generate the same ID.
+Service	First transaction ID
+serviceA	1
+serviceB	1
