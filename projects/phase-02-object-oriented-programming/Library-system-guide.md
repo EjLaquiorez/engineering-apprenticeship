@@ -13812,3 +13812,12 @@ One important distinction
 Even if we keep ID generation inside BorrowingService, we should ensure the application uses a single shared service instance.
 
 Otherwise, two service instances can generate duplicate IDs.
+
+Design decision
+Concern	Decision
+ID generation responsibility	BorrowingService
+ID format	Sequential numeric string
+Initial value	1
+Multiple service instances	Not supported as independent ID generators
+Persistent uniqueness	Deferred
+Next, let's examine a subtle issue in your current borrowItem() implementation: when exactly should nextTransactionId increment? This matters when an operation fails.
