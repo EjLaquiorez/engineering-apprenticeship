@@ -13786,3 +13786,7 @@ C. In a separate ID-generation component.
 Choose one and explain your reasoning.
 
 We'll evaluate your answer before changing any code.
+
+I would choose C. A separate ID-generation component, if we're designing for a system that may grow.
+
+However, for our current Library Management System, I would choose B. BorrowingService as the most appropriate and practical solution.
